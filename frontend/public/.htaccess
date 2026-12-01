@@ -1,0 +1,30 @@
+# SPA fallback: send every non-file request to index.html so React Router can
+# handle the route on the client.
+#
+# The rewrite target is relative, so this file works wherever it is deployed —
+# at the document root (dtss.in/) or inside a subfolder (kcom.work/dtss/demo/) —
+# with no edits. Keep it next to index.html.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # don't rewrite real files or folders (assets, favicon, etc.)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  RewriteRule . index.html [L]
+</IfModule>
+
+# Caching. Build assets carry a content hash in the filename and change on every
+# build, so they are safe to cache forever. index.html must NOT be cached — it is
+# the file that points at the current hashes, so a cached copy pins visitors to
+# an old build after every deploy.
+<IfModule mod_headers.c>
+  # matches vite's "name-HASH.ext" output
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

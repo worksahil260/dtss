@@ -1,0 +1,10 @@
+const path = require('path');
+
+// sequelize-cli reads the same .env-driven config the app uses, so there is no
+// config.json to keep in sync. See src/config/db-config.js
+module.exports = {
+  'config': path.resolve('src', 'config', 'db-config.js'),
+  'models-path': path.resolve('src', 'models'),
+  'seeders-path': path.resolve('src', 'seeders'),
+  'migrations-path': path.resolve('src', 'migrations'),
+};
