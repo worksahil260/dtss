@@ -5,7 +5,15 @@ const { FileController } = require("../../controllers");
 const { authenticate, authorize, validate } = require("../../middlewares");
 const { commonValidation } = require("../../validations");
 
-// Every route here is authenticated. Uploaded files are NOT served as static
+// PUBLIC: content assets only (purpose = image | document). The controller
+// refuses anything else, so a resume cannot be fetched by guessing an id.
+router.get(
+  "/:id/raw",
+  validate(commonValidation.idParamSchema, "params"),
+  FileController.raw
+);
+
+// Everything below is authenticated. Uploaded files are NOT served as static
 // assets — a CV behind a guessable URL would be a privacy breach — so the only
 // way to read one is through this endpoint, which checks the caller first.
 router.get(

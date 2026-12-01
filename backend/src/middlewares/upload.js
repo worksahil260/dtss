@@ -41,21 +41,43 @@ const RESUME_TYPES = [
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ];
 
-const fileFilter = (req, file, cb) => {
-  if (!RESUME_TYPES.includes(file.mimetype)) {
-    return cb(new AppError("Only PDF and Word documents are accepted", StatusCodes.BAD_REQUEST));
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
+
+// documents an admin attaches to the compliance library or a Sampark issue
+const DOCUMENT_TYPES = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/zip",
+];
+
+// one factory, three allow-lists — adding a fourth upload kind is one line
+const makeFilter = (allowed, label) => (req, file, cb) => {
+  if (!allowed.includes(file.mimetype)) {
+    return cb(new AppError(`Only ${label} are accepted`, StatusCodes.BAD_REQUEST));
   }
   cb(null, true);
 };
 
-const uploadResume = multer({
-  storage,
-  fileFilter,
-  limits: {
-    fileSize: Number(process.env.MAX_UPLOAD_BYTES || 5 * 1024 * 1024), // 5 MB
-    files: 1,
-  },
-});
+const makeUploader = (allowed, label, maxBytes) =>
+  multer({
+    storage,
+    fileFilter: makeFilter(allowed, label),
+    limits: { fileSize: maxBytes, files: 1 },
+  });
+
+const MAX = Number(process.env.MAX_UPLOAD_BYTES || 5 * 1024 * 1024);
+
+const uploadResume = makeUploader(RESUME_TYPES, "PDF and Word documents", MAX);
+const uploadImage = makeUploader(IMAGE_TYPES, "JPEG, PNG, WebP, GIF and SVG images", MAX);
+// documents are bigger — an annual report PDF easily exceeds 5 MB
+const uploadDocument = makeUploader(
+  DOCUMENT_TYPES,
+  "PDF, Word, Excel and ZIP files",
+  Number(process.env.MAX_DOCUMENT_BYTES || 25 * 1024 * 1024)
+);
 
 // tags the request so diskStorage knows which subfolder to use
 const setPurpose = (purpose) => (req, res, next) => {
@@ -78,7 +100,11 @@ const handleUploadErrors = (err, req, res, next) => {
 
 module.exports = {
   uploadResume,
+  uploadImage,
+  uploadDocument,
   setPurpose,
   handleUploadErrors,
   UPLOAD_ROOT,
+  // which purposes may be served without authentication — see file-controller
+  PUBLIC_PURPOSES: ["image", "document"],
 };

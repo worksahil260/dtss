@@ -21,6 +21,9 @@ fs
   .filter(file => {
     return (
       file.indexOf('.') !== 0 &&
+      // files starting with _ are shared helpers (e.g. _content-mixin.js), not
+      // model factories — loading them here would call them as one and crash
+      file.indexOf('_') !== 0 &&
       file !== basename &&
       file.slice(-3) === '.js' &&
       file.indexOf('.test.js') === -1

@@ -5,4 +5,5 @@ module.exports = {
   applicationValidation: require("./application-validation"),
   reportValidation: require("./report-validation"),
   commonValidation: require("./common-validation"),
+  contentValidation: require("./content-validation"),
 };

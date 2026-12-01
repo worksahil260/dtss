@@ -6,6 +6,9 @@ module.exports = (sequelize, DataTypes) => {
   class JobApplication extends Model {
     static associate(models) {
       this.belongsTo(models.File, { foreignKey: 'resumeFileId', as: 'resume' });
+      // added in phase 2. nullable: applications predating job_openings, and
+      // speculative applications with no specific role, both stay valid
+      this.belongsTo(models.JobOpening, { foreignKey: 'jobOpeningId', as: 'opening' });
     }
   }
 
@@ -26,6 +29,7 @@ module.exports = (sequelize, DataTypes) => {
       coverNote: { type: DataTypes.TEXT, allowNull: true },
 
       resumeFileId: { type: DataTypes.INTEGER, allowNull: true },
+      jobOpeningId: { type: DataTypes.INTEGER, allowNull: true },
 
       status: {
         type: DataTypes.ENUM('new', 'shortlisted', 'interviewing', 'rejected', 'hired'),

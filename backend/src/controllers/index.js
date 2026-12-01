@@ -7,4 +7,12 @@ module.exports = {
   FileController: require("./file-controller"),
   ReportDownloadController: require("./report-download-controller"),
   DashboardController: require("./dashboard-controller"),
+
+  // ---- phase 2: content ----
+  BlogController: require("./blog-controller"),
+  CaseStudyController: require("./case-study-controller"),
+  JobOpeningController: require("./job-opening-controller"),
+  GalleryController: require("./gallery-controller"),
+  SamparkController: require("./sampark-controller"),
+  DocumentController: require("./document-controller"),
 };
