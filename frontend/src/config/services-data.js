@@ -1,5 +1,6 @@
 import frontend_paths from "@/config/frontend-route-paths";
 import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 const contactCta = (label) => ({ label, href: `${frontend_paths.CONTACT}#form` });
 
@@ -46,7 +47,7 @@ export const services = [
     name: "Engineering Services",
     short: "Enhancing asset performance, infrastructure reliability and operational efficiency.",
     icon: dtssImage("img/our-services/engineering-services.png"),
-    banner: dtssImage("img/Engineering_Services.jpg"),
+    banner: siteImage("services/engineering-services.jpg"),
     title: "Engineering reliability. Delivering excellence through CARE.",
     subcopy:
       "Comprehensive engineering and maintenance solutions designed to protect critical assets, minimise operational disruptions and optimise infrastructure performance.",
@@ -168,7 +169,7 @@ export const services = [
     name: "Soft Services",
     short: "Creating cleaner, healthier and professionally managed environments.",
     icon: dtssImage("img/our-services/soft-services.png"),
-    banner: dtssImage("img/Soft_Services.jpg"),
+    banner: siteImage("services/soft-services.jpg"),
     title: "Elevating everyday environments through CARE.",
     subcopy:
       "Specialised soft services designed to maintain hygiene, enhance workplace experiences and improve facility performance.",
@@ -265,7 +266,7 @@ export const services = [
     name: "Business Support Services",
     short: "Simplifying everyday workplace operations through professional support solutions.",
     icon: dtssImage("img/our-services/business-support.png"),
-    banner: dtssImage("img/Business Support Services.jpg"),
+    banner: siteImage("services/business.jpg"),
     title: "Supporting your business. Strengthening performance through CARE.",
     subcopy:
       "Integrated business support solutions designed to streamline workplace operations and enhance employee and visitor experiences.",
@@ -471,7 +472,7 @@ export const services = [
     name: "Horticulture Services",
     short: "Creating greener, healthier and aesthetically maintained environments.",
     icon: dtssImage("img/our-services/horticultre-services.png"),
-    banner: dtssImage("img/Horticulture_Services.jpg"),
+    banner: siteImage("services/horticulture-service.jpg"),
     title: "Nurturing greener spaces through CARE.",
     subcopy:
       "Professional horticulture solutions designed to enhance landscapes, maintain natural spaces and support environmental responsibility.",
@@ -553,7 +554,7 @@ export const services = [
     name: "Pest Control Services",
     short: "Protecting people, products and infrastructure through responsible pest management solutions.",
     icon: dtssImage("img/our-services/pest-control.png"),
-    banner: dtssImage("img/our-solutions/pest.jpg"),
+    banner: siteImage("services/pest-services.jpg"),
     title: "Protecting your environment through CARE.",
     subcopy:
       "Customised pest management solutions designed to support facility hygiene, minimise contamination risks and protect valuable assets.",
@@ -641,7 +642,7 @@ export const services = [
     name: "Hospitality Services",
     short: "Enhancing guest experiences through professional hospitality and operational support.",
     icon: dtssImage("img/our-services/hospitality-service.png"),
-    banner: dtssImage("img/hospitality-services.jpg"),
+    banner: siteImage("services/hospitality-services.jpg"),
     title: "Exceptional hospitality begins with CARE.",
     subcopy:
       "Specialised hospitality support solutions designed to enhance guest experiences, maintain hygiene standards and strengthen operational efficiency.",
@@ -734,7 +735,7 @@ export const services = [
     name: "Pharma Solutions",
     short: "Supporting controlled, hygienic and audit-ready pharmaceutical environments.",
     icon: dtssImage("img/our-services/pharmaceutical-services.png"),
-    banner: dtssImage("img/Pharma_Services.jpg"),
+    banner: siteImage("services/pharma.jpg"),
     title: "Precision in every process. Compliance through CARE.",
     subcopy:
       "Specialised pharmaceutical facility management solutions designed to support regulatory preparedness, hygiene standards and operational excellence.",
@@ -838,7 +839,7 @@ export const services = [
     name: "Floor Care Services",
     short: "Preserving floor quality, appearance and functionality through specialised care solutions.",
     icon: dtssImage("img/our-services/floor-care-services.png"),
-    banner: dtssImage("img/our-solutions/mechanised.jpg"),
+    banner: siteImage("services/floor-care-service.jpg"),
     title: "Every surface deserves specialised CARE.",
     subcopy:
       "Professional floor and surface care solutions designed to enhance appearance, maintain hygiene and support asset longevity.",
@@ -930,7 +931,7 @@ export const services = [
     name: "Laundry Management",
     short: "Delivering hygienic, reliable and efficiently managed laundry and linen solutions.",
     icon: dtssImage("img/our-services/laundry-management.png"),
-    banner: dtssImage("img/our-solutions/medical.jpg"),
+    banner: siteImage("services/laundry-management.jpg"),
     title: "Hygiene in every thread. Excellence through CARE.",
     subcopy:
       "Integrated laundry management solutions designed to maintain linen hygiene, ensure availability and streamline everyday operations.",
@@ -1016,7 +1017,7 @@ export const services = [
     name: "Payroll Services",
     short: "Simplifying workforce administration through structured and reliable payroll solutions.",
     icon: dtssImage("img/our-services/payroll-services.png"),
-    banner: dtssImage("img/our-solutions/payroll.jpg"),
+    banner: siteImage("services/payroll.jpg"),
     title: "Managing payroll. Strengthening trust through CARE.",
     subcopy:
       "Professional payroll management solutions designed to support accurate salary processing, statutory compliance and efficient workforce administration.",

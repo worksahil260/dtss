@@ -1,29 +1,21 @@
-
-import AuthLayout from "../layouts/auth-layout"
-const LoginPage = lazy(() => import("../pages/auth/login")); // keep this
-const RegisterPage = lazy(() => import("../pages/auth/register"));
-
-import  frontend_paths  from "../config/frontend-route-paths";
-import GuestGuard from "../guards/guest-guards";
-import AuthGuard from "../guards/auth-guards";
 import { lazy } from "react";
+import AuthLayout from "@/layouts/auth-layout";
+import GuestGuard from "@/guards/guest-guards";
+import frontend_paths from "@/config/frontend-route-paths";
 
+const LoginPage = lazy(() => import("@/pages/auth/login"));
+
+// There is deliberately no public registration route. Admin accounts are
+// created by an administrator through the panel — a self-signup page would let
+// anyone create a login for the CMS.
 const authRoutes = {
   element: <GuestGuard />,
   children: [
     {
       element: <AuthLayout />,
-      children: [
-        {
-          path: frontend_paths.LOGIN,
-          element: <LoginPage />,
-        },
-        {
-          path: frontend_paths.REGISTER,
-          element: <RegisterPage />,
-        },
-      ],
+      children: [{ path: frontend_paths.LOGIN, element: <LoginPage /> }],
     },
   ],
 };
+
 export default authRoutes;

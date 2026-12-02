@@ -45,6 +45,38 @@ const PageHero = ({
 
   return (
     <section className="relative overflow-hidden bg-ink text-white">
+      {/* Faint photographic backdrop — the page's own banner image, heavily
+          dimmed. Gives the dark band some depth instead of reading as a flat
+          navy slab, and costs nothing extra to load: it is the same file the
+          card on the right already requests, so the browser serves it from
+          cache.
+
+          Readability is protected by the scrim below rather than by the opacity
+          alone. Marked aria-hidden and pointer-events-none — it is decoration,
+          so a screen reader should never announce it and it must not swallow
+          clicks on the breadcrumb or CTA. */}
+      {hasImage && (
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <img src={image} alt="" className="h-full w-full object-cover opacity-20" />
+
+          {/* The scrim is what keeps white-on-dark text inside the WCAG AA
+              contrast floor, regardless of how bright the photograph is. Its
+              shape differs by breakpoint because the layout does:
+
+              mobile — one column, so the copy spans the full width and needs
+              even coverage behind all of it. */}
+          <div className="absolute inset-0 bg-ink/80 lg:hidden" />
+
+          {/* desktop — two columns, so the left side can be near-solid ink
+              under the headline while the right eases off and lets the
+              photograph show around the image card. */}
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/90 to-ink/60 lg:block" />
+          {/* Vertical fade so the band still meets the section below cleanly
+              and the image does not stop on a hard line. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-transparent to-ink/80" />
+        </div>
+      )}
+
       {/* soft brand glow in the corner */}
       <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-brand/15 blur-3xl" />
 

@@ -1,4 +1,5 @@
 import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 export const aboutHero = {
   eyebrow: "About us",
@@ -6,8 +7,8 @@ export const aboutHero = {
   description: `Dusters Total Solutions Services Pvt. Ltd. (DTSS), an SIS Group Enterprise, is a leading Indian Integrated Facility Management (IFM) provider founded in Bengaluru in 1994.
 
 Combining industry expertise, skilled professionals, and technology-enabled operations, DTSS delivers comprehensive facility solutions across sectors including healthcare, pharmaceuticals, manufacturing, commercial spaces, data centres, education, and residential communities. Beyond basic maintenance, DTSS focuses on creating safe, productive, and sustainable environments that drive long-term business growth.`,
-  image: dtssImage("img/gallery/2025/06.jpg"),
-  imageAlt: "DTSS team",
+  image: siteImage("about/about-dtss.jpg"),
+  imageAlt: "About DTSS",
   stats: [
     { value: "50", label: "Cities and towns" },
     { value: "800+", label: "Customers" },
@@ -24,9 +25,12 @@ export const aboutIntro = {
     "In 2016, DTSS became part of the SIS Group — India's leading security and business services organisation, serving 9,000+ customers with 300+ SBU offices and employing 2,40,000+ staff over 43 years.",
     "The DTSS ethos is centred on constant enhancement of the service offering, people-centricity by encouraging internal growth and strong adherence to compliance, all while focusing on increased reach and scale.",
   ],
-  image: dtssImage("img/our-solutions/integrated-facility.jpg"),
+  image: siteImage("about/about-dtss.jpg"),
   imageAlt: "DTSS integrated facility management on site",
-  video: "https://www.youtube.com/watch?v=VufDd-QL1c0",
+  // VIDEO PAUSED — the play overlay is hidden while final footage is pending.
+  // Restore by putting the URL back:
+  //   video: "https://www.youtube.com/watch?v=VufDd-QL1c0",
+  video: null,
   videoLabel: "Watch us on site",
 };
 
@@ -221,7 +225,7 @@ export const sisGroup = {
     title: "About SIS Group.",
     description:
       "SIS is a billion-dollar Indian multinational — a conglomerate of 15 market-leading companies, and the only NSE/BSE-listed security services company in India.",
-    image: dtssImage("img/sis-banner.jpg"),
+    image: siteImage("about/about-sis.jpg"),
     imageAlt: "SIS Group",
   },
   intro: {

@@ -65,7 +65,7 @@ const BlogPage = () => {
         <SectionHeader eyebrow="Keep reading" title="More from the blog." />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {others.map((item, index) => (
-            <Reveal key={item.slug} delay={index * 60}>
+            <Reveal key={item.slug} delay={index * 60} className="h-full">
               <ImageCard
                 image={item.image}
                 tag={`${item.tag} · ${item.readTime}`}

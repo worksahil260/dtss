@@ -14,4 +14,5 @@ module.exports = {
   galleryService: require("./gallery-service"),
   samparkService: require("./sampark-service"),
   documentService: require("./document-service"),
+  siteImageService: require("./site-image-service"),
 };

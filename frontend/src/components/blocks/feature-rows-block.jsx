@@ -6,6 +6,7 @@ import Section from "@/components/common/section";
 import SectionHeader from "@/components/common/section-header";
 import VideoModal from "@/components/common/video-modal";
 import { cn } from "@/lib/utils";
+import { SIDE_IMAGE_ASPECT } from "@/lib/media";
 
 // alternating image / copy rows, each with its own check list (used for automation machines)
 const FeatureRowsBlock = ({ eyebrow, title, description, items = [] }) => {
@@ -32,7 +33,7 @@ const FeatureRowsBlock = ({ eyebrow, title, description, items = [] }) => {
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={cn(SIDE_IMAGE_ASPECT, "w-full object-cover transition-transform duration-700 group-hover:scale-105")}
                   />
                   {hasVideo && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/40 p-6 text-center text-white transition-colors group-hover:bg-ink/50">

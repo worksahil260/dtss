@@ -36,10 +36,19 @@ app.use(express.json())
 app.use(cookieParser())
 app.use(helmet())
 app.use(mongoSanitize());
+// app.use(
+//     cors({
+//         origin: process.env.CLIENT_URL,
+//         credentials: true,
+//     })
+// );
+
 app.use(
     cors({
         origin: process.env.CLIENT_URL,
         credentials: true,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"]
     })
 );
 app.use(express.urlencoded({extended  : true})) 
@@ -58,12 +67,20 @@ app.use(morgan(function (tokens, req, res) {
         tokens['response-time'](req, res), 'ms'
     ].join(' ')
 }))
+
 // ----------------- Morgan for Api log endPoint -----------------// 
 
 
 
 // ----------------- ALL ROUTES -----------------//
 app.use(ServerConfig.API_PREFIX , Limiter.apiLimiter  , apiRoutes)
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "DTSS Backend is running!",
+    status: "OK"
+  });
+});
 // ----------------- ALL ROUTES -----------------//
 
 

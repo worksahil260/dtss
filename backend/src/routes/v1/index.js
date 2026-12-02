@@ -18,6 +18,7 @@ const jobOpeningRoutes = require("./job-opening-routes");
 const galleryRoutes = require("./gallery-routes");
 const samparkRoutes = require("./sampark-routes");
 const documentRoutes = require("./document-routes");
+const siteImageRoutes = require("./site-image-routes");
 // ----------------- DECLARE ROUTES -----------------//
 
 // ----------------- ROUTES -----------------//
@@ -43,6 +44,7 @@ router.use("/job-openings", jobOpeningRoutes);
 router.use("/gallery", galleryRoutes);
 router.use("/sampark", samparkRoutes);
 router.use("/documents", documentRoutes);
+router.use("/site-images", siteImageRoutes);
 // ----------------- ROUTES -----------------//
 
 module.exports = router;

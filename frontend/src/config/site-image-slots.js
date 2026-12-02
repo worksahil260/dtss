@@ -1,0 +1,663 @@
+// Every image on the site that is NOT managed by a content table.
+//
+// Each entry is a slot the admin panel can override. defaultUrl is what ships
+// with the build and what renders when no override exists, so the site works
+// with an empty database and nothing breaks if a row is deleted.
+//
+// "images/..." values are real DTSS photography bundled in public/images.
+// "https://dtss.in/..." values are slots still awaiting final artwork.
+//
+// Generated from the config files — regenerate when a new hardcoded image is
+// introduced, then run the sync from the admin panel.
+export const siteImageSlots = [
+  {
+    "imageKey": "industry.manufacturing.banner",
+    "label": "Manufacturing — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/manufacturing.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.cardImage",
+    "label": "Manufacturing — card image",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/manufacturing.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.clientsLogo",
+    "label": "Manufacturing — client logos",
+    "groupName": "Industries",
+    "defaultUrl": "https://dtss.in/img/our-clients/manufacture_logo_slide.png"
+  },
+  {
+    "imageKey": "industry.manufacturing.solution.production-support",
+    "label": "Manufacturing — Production Support",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/manufacturing/production-support.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.solution.engineering-energy-audit",
+    "label": "Manufacturing — Engineering & Energy Audit",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/manufacturing/energy-audit.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.solution.mechanised-cleaning-hygiene",
+    "label": "Manufacturing — Mechanised Cleaning & Hygiene",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/manufacturing/mechanized-cleaning.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.solution.utility-operations-maintenance",
+    "label": "Manufacturing — Utility Operations & Maintenance",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/manufacturing/utility-operations.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.solution.garden-horticulture",
+    "label": "Manufacturing — Garden & Horticulture",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/manufacturing/horticulture.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.solution.payroll-management",
+    "label": "Manufacturing — Payroll Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/manufacturing/payroll.jpg"
+  },
+  {
+    "imageKey": "industry.manufacturing.solution.pest-control-management",
+    "label": "Manufacturing — Pest Control Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/manufacturing/pest-control.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.banner",
+    "label": "Pharmaceutical — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/pharmaceuticals.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.cardImage",
+    "label": "Pharmaceutical — card image",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/pharmaceuticals.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.clientsLogo",
+    "label": "Pharmaceutical — client logos",
+    "groupName": "Industries",
+    "defaultUrl": "https://dtss.in/img/our-clients/pharma_logo_slide.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.solution.mechanised-cleaning-hygiene",
+    "label": "Pharmaceutical — Mechanised Cleaning & Hygiene",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/mechanised.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.solution.cleanroom-solutions",
+    "label": "Pharmaceutical — Cleanroom Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/pharmaceutical.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.solution.robotic-cleaning",
+    "label": "Pharmaceutical — Robotic Cleaning",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/robot.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.solution.production-support-services",
+    "label": "Pharmaceutical — Production Support Services",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/production-support.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.solution.m-e-solutions",
+    "label": "Pharmaceutical — M&E Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/engineering-services.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.solution.integrated-facility-management-services",
+    "label": "Pharmaceutical — Integrated Facility Management Services",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/integrated-facility.jpg"
+  },
+  {
+    "imageKey": "industry.pharmaceutical.solution.pest-management-solutions",
+    "label": "Pharmaceutical — Pest Management Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/pest.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.banner",
+    "label": "Healthcare — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/healthcare.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.cardImage",
+    "label": "Healthcare — card image",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/healthcare.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.clientsLogo",
+    "label": "Healthcare — client logos",
+    "groupName": "Industries",
+    "defaultUrl": "https://dtss.in/img/our-clients/health_logo_slide.png"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.patient-care-infection-control",
+    "label": "Healthcare — Patient Care & Infection Control",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/healthcare/patient-care.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.laundry-operations-linen-management",
+    "label": "Healthcare — Laundry Operations & Linen Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/healthcare/laundry.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.airborne-infection-control",
+    "label": "Healthcare — Airborne Infection Control",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/healthcare/airborne.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.mechanised-cleaning-hygiene",
+    "label": "Healthcare — Mechanised Cleaning & Hygiene",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/mechanised.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.engineering-services",
+    "label": "Healthcare — Engineering Services",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/healthcare/energy-audit.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.waste-management",
+    "label": "Healthcare — Waste Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/healthcare/waste-management.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.garden-horticulture",
+    "label": "Healthcare — Garden & Horticulture",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/healthcare/horticulture.jpg"
+  },
+  {
+    "imageKey": "industry.healthcare.solution.pest-control-management",
+    "label": "Healthcare — Pest Control Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/healthcare/pest-control.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.banner",
+    "label": "Commercial Spaces — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/commercial.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.cardImage",
+    "label": "Commercial Spaces — card image",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/commercial.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.clientsLogo",
+    "label": "Commercial Spaces — client logos",
+    "groupName": "Industries",
+    "defaultUrl": "https://dtss.in/img/our-clients/comm_logo_slide.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.solution.cleaning-solutions",
+    "label": "Commercial Spaces — Cleaning Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/commercial-spaces/cleaning-solutions.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.solution.engineering-services",
+    "label": "Commercial Spaces — Engineering Services",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/commercial-spaces/engineering.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.solution.business-support-solutions",
+    "label": "Commercial Spaces — Business Support Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/commercial-spaces/business-support-solutions.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.solution.gardening-landscaping-solutions",
+    "label": "Commercial Spaces — Gardening & Landscaping Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/commercial-spaces/horticulture.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.solution.mechanised-cleaning-hygiene",
+    "label": "Commercial Spaces — Mechanised Cleaning & Hygiene",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/commercial-spaces/mechanized-cleaning.jpg"
+  },
+  {
+    "imageKey": "industry.commercial-spaces.solution.pest-management-solutions",
+    "label": "Commercial Spaces — Pest Management Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/commercial-spaces/pest-management.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.banner",
+    "label": "Data Centres — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/data-centrres.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.cardImage",
+    "label": "Data Centres — card image",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/data-centrres.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.clientsLogo",
+    "label": "Data Centres — client logos",
+    "groupName": "Industries",
+    "defaultUrl": "https://dtss.in/img/our-clients/data_logo_slide.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.solution.asset-operations-maintenance",
+    "label": "Data Centres — Asset Operations & Maintenance",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/data-centres/asset-operations.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.solution.smart-dust-free-programme",
+    "label": "Data Centres — Smart Dust Free Programme",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/data-centres/smart-dust-free-programme.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.solution.energy-management",
+    "label": "Data Centres — Energy Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/data-centres/energy-management.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.solution.pest-management-solutions",
+    "label": "Data Centres — Pest Management Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/data-centres/pest-control.jpg"
+  },
+  {
+    "imageKey": "industry.data-centres.solution.fire-protection",
+    "label": "Data Centres — Fire Protection",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/data-centres/fire-protection.jpg"
+  },
+  {
+    "imageKey": "industry.residential.banner",
+    "label": "Residential Spaces — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/residential.jpg"
+  },
+  {
+    "imageKey": "industry.residential.cardImage",
+    "label": "Residential Spaces — card image",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/residential.jpg"
+  },
+  {
+    "imageKey": "industry.residential.clientsLogo",
+    "label": "Residential Spaces — client logos",
+    "groupName": "Industries",
+    "defaultUrl": "https://dtss.in/img/our-clients/residential_logo_slide.jpg"
+  },
+  {
+    "imageKey": "industry.residential.solution.gardening-grounds-maintenance",
+    "label": "Residential Spaces — Gardening & Grounds Maintenance",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/residential/garden.jpg"
+  },
+  {
+    "imageKey": "industry.residential.solution.pest-management-solutions",
+    "label": "Residential Spaces — Pest Management Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/residential/pest-control.jpg"
+  },
+  {
+    "imageKey": "industry.residential.solution.mosquito-control",
+    "label": "Residential Spaces — Mosquito Control",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/residential/mosquito-control.jpg"
+  },
+  {
+    "imageKey": "industry.residential.solution.clubhouse-management",
+    "label": "Residential Spaces — Clubhouse Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/residential/clubhouse-management.jpg"
+  },
+  {
+    "imageKey": "industry.residential.solution.cleaning-solutions",
+    "label": "Residential Spaces — Cleaning Solutions",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/residential/cleaning-solutions.jpg"
+  },
+  {
+    "imageKey": "industry.education.banner",
+    "label": "Education — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/educational.jpg"
+  },
+  {
+    "imageKey": "industry.education.cardImage",
+    "label": "Education — card image",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/educational.jpg"
+  },
+  {
+    "imageKey": "industry.education.clientsLogo",
+    "label": "Education — client logos",
+    "groupName": "Industries",
+    "defaultUrl": "https://dtss.in/img/our-clients/edu_logo_slide.jpg"
+  },
+  {
+    "imageKey": "industry.education.solution.airborne-infection-prevention-control",
+    "label": "Education — Airborne Infection Prevention & Control",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/education/airborne-infection-prevention.jpg"
+  },
+  {
+    "imageKey": "industry.education.solution.support-services",
+    "label": "Education — Support Services",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/education/support-service.jpg"
+  },
+  {
+    "imageKey": "industry.education.solution.pest-management",
+    "label": "Education — Pest Management",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/education/pest-control.jpg"
+  },
+  {
+    "imageKey": "industry.education.solution.building-maintenance",
+    "label": "Education — Building Maintenance",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "https://dtss.in/img/our-solutions/building.jpg"
+  },
+  {
+    "imageKey": "industry.education.solution.smart-surface-disinfection-programme",
+    "label": "Education — Smart Surface Disinfection Programme",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/education/smart-surface-disinfection.jpg"
+  },
+  {
+    "imageKey": "industry.education.solution.engineering-services",
+    "label": "Education — Engineering Services",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/education/engineering.jpg"
+  },
+  {
+    "imageKey": "industry.education.solution.advanced-antimicrobial-treatment",
+    "label": "Education — Advanced Antimicrobial Treatment",
+    "groupName": "Industries · solutions",
+    "defaultUrl": "images/solutions/education/advanced-anti-microbial.jpg"
+  },
+  {
+    "imageKey": "service.engineering-services.banner",
+    "label": "Engineering Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/engineering-services.jpg"
+  },
+  {
+    "imageKey": "service.engineering-services.icon",
+    "label": "Engineering Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/engineering-services.png"
+  },
+  {
+    "imageKey": "service.soft-services.banner",
+    "label": "Soft Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/soft-services.jpg"
+  },
+  {
+    "imageKey": "service.soft-services.icon",
+    "label": "Soft Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/soft-services.png"
+  },
+  {
+    "imageKey": "service.business-support-services.banner",
+    "label": "Business Support Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/business.jpg"
+  },
+  {
+    "imageKey": "service.business-support-services.icon",
+    "label": "Business Support Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/business-support.png"
+  },
+  {
+    "imageKey": "service.production-support-services.banner",
+    "label": "Production Support Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/Production%20support%20services.jpg"
+  },
+  {
+    "imageKey": "service.production-support-services.icon",
+    "label": "Production Support Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/production-services.png"
+  },
+  {
+    "imageKey": "service.horticulture-services.banner",
+    "label": "Horticulture Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/horticulture-service.jpg"
+  },
+  {
+    "imageKey": "service.horticulture-services.icon",
+    "label": "Horticulture Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/horticultre-services.png"
+  },
+  {
+    "imageKey": "service.pest-control-services.banner",
+    "label": "Pest Control Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/pest-services.jpg"
+  },
+  {
+    "imageKey": "service.pest-control-services.icon",
+    "label": "Pest Control Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/pest-control.png"
+  },
+  {
+    "imageKey": "service.hospitality-services.banner",
+    "label": "Hospitality Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/hospitality-services.jpg"
+  },
+  {
+    "imageKey": "service.hospitality-services.icon",
+    "label": "Hospitality Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/hospitality-service.png"
+  },
+  {
+    "imageKey": "service.pharma-solutions.banner",
+    "label": "Pharma Solutions — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/pharma.jpg"
+  },
+  {
+    "imageKey": "service.pharma-solutions.icon",
+    "label": "Pharma Solutions — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/pharmaceutical-services.png"
+  },
+  {
+    "imageKey": "service.floor-care-services.banner",
+    "label": "Floor Care Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/floor-care-service.jpg"
+  },
+  {
+    "imageKey": "service.floor-care-services.icon",
+    "label": "Floor Care Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/floor-care-services.png"
+  },
+  {
+    "imageKey": "service.laundry-management.banner",
+    "label": "Laundry Management — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/laundry-management.jpg"
+  },
+  {
+    "imageKey": "service.laundry-management.icon",
+    "label": "Laundry Management — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/laundry-management.png"
+  },
+  {
+    "imageKey": "service.payroll-services.banner",
+    "label": "Payroll Services — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/payroll.jpg"
+  },
+  {
+    "imageKey": "service.payroll-services.icon",
+    "label": "Payroll Services — icon",
+    "groupName": "Services",
+    "defaultUrl": "https://dtss.in/img/our-services/payroll-services.png"
+  },
+  {
+    "imageKey": "ifm.esg.banner",
+    "label": "ESG — banner",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/ifm-2-0/esg.jpg"
+  },
+  {
+    "imageKey": "ifm.digitisation.banner",
+    "label": "Digitisation — banner",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/ifm-2-0/digitisation.jpg"
+  },
+  {
+    "imageKey": "ifm.automation.banner",
+    "label": "Automation — banner",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/ifm-2-0/automation.jpg"
+  },
+  {
+    "imageKey": "ifm.contract-models.banner",
+    "label": "Contract Models — banner",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/ifm-2-0/contract-models.jpg"
+  },
+  {
+    "imageKey": "ifm.cost-optimisation.banner",
+    "label": "Cost Optimisation — banner",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/ifm-2-0/cost-optimisation.jpg"
+  },
+  {
+    "imageKey": "ifm.cost-optimisation.icon",
+    "label": "Cost Optimisation — icon",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "https://dtss.in/img/cost-plus-model.png"
+  },
+  {
+    "imageKey": "ifm.compliance.banner",
+    "label": "Compliance — banner",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/ifm-2-0/compliance.jpg"
+  },
+  {
+    "imageKey": "home.hero",
+    "label": "Homepage hero",
+    "groupName": "Homepage",
+    "defaultUrl": "https://dtss.in/img/our-solutions/manufacturing.jpg"
+  },
+  {
+    "imageKey": "home.about",
+    "label": "Homepage — about section",
+    "groupName": "Homepage",
+    "defaultUrl": "images/home-page/home-page-about-us.jpg"
+  },
+  {
+    "imageKey": "home.technology",
+    "label": "Homepage — technology section",
+    "groupName": "Homepage",
+    "defaultUrl": "images/home-page/home-page-ifm.jpg"
+  },
+  {
+    "imageKey": "home.whyDtss",
+    "label": "Homepage — why DTSS",
+    "groupName": "Homepage",
+    "defaultUrl": "images/home-page/home-page-about-us.jpg"
+  },
+  {
+    "imageKey": "home.faq",
+    "label": "Homepage — FAQ image",
+    "groupName": "Homepage",
+    "defaultUrl": "https://dtss.in/img/gallery/2025/01.jpg"
+  },
+  {
+    "imageKey": "home.group",
+    "label": "Homepage — SIS Group",
+    "groupName": "Homepage",
+    "defaultUrl": "https://dtss.in/img/group-numbers-stock-img-new-updated-v1.jpg"
+  },
+  {
+    "imageKey": "about.hero",
+    "label": "About page — hero",
+    "groupName": "Other pages",
+    "defaultUrl": "images/about/about-dtss.jpg"
+  },
+  {
+    "imageKey": "about.intro",
+    "label": "About page — overview",
+    "groupName": "Other pages",
+    "defaultUrl": "images/about/about-dtss.jpg"
+  },
+  {
+    "imageKey": "sisGroup.banner",
+    "label": "SIS Group — banner",
+    "groupName": "Other pages",
+    "defaultUrl": "images/about/about-sis.jpg"
+  },
+  {
+    "imageKey": "careers.banner",
+    "label": "Careers — banner",
+    "groupName": "Other pages",
+    "defaultUrl": "images/careers/careers.jpg"
+  },
+  {
+    "imageKey": "careers.resume",
+    "label": "Resume upload — banner",
+    "groupName": "Other pages",
+    "defaultUrl": "images/careers/resume.jpg"
+  },
+  {
+    "imageKey": "resources.blogs",
+    "label": "Blogs — banner",
+    "groupName": "Other pages",
+    "defaultUrl": "images/resources/blogs.jpg"
+  },
+  {
+    "imageKey": "resources.caseStudies",
+    "label": "Case studies — banner",
+    "groupName": "Other pages",
+    "defaultUrl": "images/resources/case-studies.jpg"
+  }
+];
+
+export default siteImageSlots;

@@ -40,7 +40,28 @@ const paths = {
 
   LOGIN: "/login",
   REGISTER: "/register",
+
+  // ---------- admin panel ----------
+  // everything under /admin is lazy-loaded and behind AuthGuard, so a public
+  // visitor never downloads it
+  ADMIN: "/admin",
+  ADMIN_DASHBOARD: "/admin",
+  ADMIN_ENQUIRIES: "/admin/enquiries",
+  ADMIN_APPLICATIONS: "/admin/applications",
+  ADMIN_REPORT_LEADS: "/admin/report-downloads",
+  ADMIN_BLOGS: "/admin/blogs",
+  ADMIN_CASE_STUDIES: "/admin/case-studies",
+  ADMIN_JOB_OPENINGS: "/admin/job-openings",
+  ADMIN_GALLERY: "/admin/gallery",
+  ADMIN_SAMPARK: "/admin/sampark",
+  ADMIN_DOCUMENTS: "/admin/documents",
+  ADMIN_SITE_IMAGES: "/admin/site-images",
+  ADMIN_USERS: "/admin/users",
 };
+
+// detail / edit urls inside the admin panel
+export const adminEditPath = (section, id) => `/admin/${section}/${id}`;
+export const adminNewPath = (section) => `/admin/${section}/new`;
 
 // helpers to build detail urls from a slug
 export const industryPath = (slug) => `${paths.INDUSTRIES}/${slug}`;

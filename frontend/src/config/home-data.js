@@ -1,4 +1,5 @@
 import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 import frontend_paths, { blogPath, caseStudyPath, ifmPath, industryPath, servicePath } from "./frontend-route-paths";
 import { industries } from "./industries-data";
 import { services } from "./services-data";
@@ -39,7 +40,7 @@ export const aboutSection = {
     "Combining skilled professionals, technology and structured operational processes, we deliver customised solutions across diverse industries.",
     "Driven by our CARE philosophy, we help businesses strengthen compliance, ensure service quality, enhance operational reliability and improve overall efficiency.",
   ],
-  image: dtssImage("img/our-solutions/integrated-facility.jpg"),
+  image: siteImage("home-page/home-page-about-us.jpg"),
   imageAlt: "DTSS integrated facility management on site",
   cta: { label: "Know more about us", href: frontend_paths.ABOUT },
 };
@@ -234,8 +235,8 @@ export const technologySection = {
   title: "Technology that strengthens every pillar of CARE.",
   description:
     "We integrate digital tools, automation and advanced mechanisation into facility operations to improve visibility, strengthen accountability and optimise service performance.",
-  image: dtssImage("img/our-solutions/robot2.jpg"),
-  imageAlt: "Robotic cleaning machine deployed by DTSS",
+  image: siteImage("home-page/home-page-ifm.jpg"),
+  imageAlt: "DTSS technology-enabled facility management",
   cta: { label: "Discover our technology", href: frontend_paths.IFM },
   items: [
     {
@@ -292,7 +293,7 @@ export const whyDtssSection = {
     "Nationwide operational capabilities",
     "Continuous performance improvement",
   ],
-  image: dtssImage("img/our-solutions/integrated-facility.jpg"),
+  image: siteImage("home-page/home-page-about-us.jpg"),
   imageAlt: "DTSS team on site",
 };
 

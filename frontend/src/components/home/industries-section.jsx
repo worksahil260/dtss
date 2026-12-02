@@ -18,7 +18,7 @@ const IndustriesSection = () => {
       />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {items.map((industry, index) => (
-          <Reveal key={industry.title} delay={index * 60}>
+          <Reveal key={industry.title} delay={index * 60} className="h-full">
             <ImageCard {...industry} linkLabel="Explore practice" />
           </Reveal>
         ))}

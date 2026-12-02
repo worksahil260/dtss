@@ -21,7 +21,7 @@ const IndustriesPage = () => {
       <Section className="bg-neutral-50">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {industries.map((industry, index) => (
-            <Reveal key={industry.slug} delay={index * 60}>
+            <Reveal key={industry.slug} delay={index * 60} className="h-full">
               <ImageCard
                 image={industry.cardImage}
                 tag={industry.name}

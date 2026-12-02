@@ -1,10 +1,11 @@
 import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 export const caseStudiesIndex = {
   eyebrow: "Case studies",
   title: "Transformations, documented.",
   description: "Before, after and the numbers in between. Every case study is signed off by the client.",
-  banner: dtssImage("img/case-study_1-banner.jpg"),
+  banner: siteImage("resources/case-studies.jpg"),
 };
 
 export const caseStudies = [
@@ -241,7 +242,7 @@ export const blogsIndex = {
   eyebrow: "Blogs",
   title: "Practical thinking from our practice leads.",
   description: "Facility management, technology and the people who run sites — written by the people who run them.",
-  banner: dtssImage("img/case-study_1-banner.jpg"),
+  banner: siteImage("resources/blogs.jpg"),
 };
 
 export const blogs = [

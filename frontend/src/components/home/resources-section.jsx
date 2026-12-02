@@ -18,7 +18,7 @@ const ResourcesSection = () => {
       />
       <div className="grid gap-6 md:grid-cols-3">
         {items.map((resource, index) => (
-          <Reveal key={resource.title} delay={index * 60}>
+          <Reveal key={resource.title} delay={index * 60} className="h-full">
             <ImageCard
               image={resource.image}
               tag={resource.type}

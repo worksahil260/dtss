@@ -1,5 +1,6 @@
 import frontend_paths from "@/config/frontend-route-paths";
 import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 // helper for the compliance document library: files live under dtss.in/img/compliance
 const complianceFile = (path) => dtssImage(`img/compliance/${path}`);
@@ -21,7 +22,7 @@ export const ifmPages = [
     title: "Building a sustainable future through CARE.",
     subcopy:
       "Embedding responsible practices across facility operations to create lasting environmental, social and economic value.",
-    banner: dtssImage("img/ESG-Slider-1.jpg"),
+    banner: siteImage("ifm-2-0/esg.jpg"),
     blocks: [
       {
         type: "overview",
@@ -146,7 +147,7 @@ export const ifmPages = [
     title: "Smarter operations. Greater visibility. Powered by CARE.",
     subcopy:
       "Technology-enabled facility management solutions that enhance operational transparency, service accountability and efficiency.",
-    banner: dtssImage("img/digitization-banner.jpg"),
+    banner: siteImage("ifm-2-0/digitisation.jpg"),
     blocks: [
       {
         type: "overview",
@@ -284,7 +285,7 @@ export const ifmPages = [
     title: "Intelligent technology. Consistent performance. Driven by CARE.",
     subcopy:
       "Advanced automation and mechanised cleaning solutions designed to improve productivity, maintain service standards and optimise facility operations.",
-    banner: dtssImage("img/automation-banner.jpg"),
+    banner: siteImage("ifm-2-0/automation.jpg"),
     blocks: [
       {
         type: "overview",
@@ -306,7 +307,9 @@ export const ifmPages = [
             description:
               "Intelligent cleaning for modern facilities. Our robotic cleaning solutions support systematic and consistent cleaning through programmed operations and defined cleaning parameters. These solutions help improve productivity, reduce manual intervention and provide greater visibility into cleaning performance.",
             image: dtssImage("img/our-solutions/robot2.jpg"),
-            video: "https://www.youtube.com/watch?v=LVZsv_nvVmk",
+            // VIDEO PAUSED — restore with:
+            //   video: "https://www.youtube.com/watch?v=LVZsv_nvVmk",
+            video: null,
             videoLabel: "Watch India's first robotic housekeeping service",
             listTitle: "Why is it important?",
             list: [
@@ -409,7 +412,7 @@ export const ifmPages = [
     title: "Your business requirements. Our flexible solutions.",
     subcopy:
       "Customised contract models designed to deliver service accountability, operational flexibility and measurable value through CARE.",
-    banner: dtssImage("img/contract-models-banner.jpg"),
+    banner: siteImage("ifm-2-0/contract-models.jpg"),
     blocks: [
       {
         type: "overview",
@@ -509,7 +512,7 @@ export const ifmPages = [
     title: "Optimising costs without compromising performance.",
     subcopy:
       "Integrated facility management solutions that balance service excellence, operational efficiency and long-term cost optimisation.",
-    banner: dtssImage("img/cost-optimization-banner.jpg"),
+    banner: siteImage("ifm-2-0/cost-optimisation.jpg"),
     blocks: [
       {
         type: "overview",
@@ -669,7 +672,7 @@ export const ifmPages = [
     title: "Compliance at the core. Trust in every operation.",
     subcopy:
       "Our commitment to ethical governance, regulatory accountability and responsible facility management.",
-    banner: dtssImage("img/compliance-banner.jpg"),
+    banner: siteImage("ifm-2-0/compliance.jpg"),
     blocks: [
       {
         type: "overview",

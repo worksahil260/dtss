@@ -1,4 +1,4 @@
-import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 import frontend_paths from "./frontend-route-paths";
 
 export const careersPage = {
@@ -6,7 +6,7 @@ export const careersPage = {
   title: "38,000 people. Room for more.",
   description:
     "Supervisors, engineers, site leads and practice heads. Structured training, clear growth paths and the backing of an SIS Group career.",
-  banner: dtssImage("img/we-are-hiring-banner.jpg"),
+  banner: siteImage("careers/careers.jpg"),
   primaryCta: { label: "Upload your resume", href: frontend_paths.RESUME_UPLOAD },
   stats: [
     { value: "38,000+", label: "Employees" },
@@ -69,7 +69,7 @@ export const resumePage = {
   eyebrow: "Careers",
   title: "Upload your resume.",
   description: "Tell us the role you are applying for and attach your CV. Our talent team reviews every application.",
-  banner: dtssImage("img/resume-uplaod-banner.jpg"),
+  banner: siteImage("careers/resume.jpg"),
   positions: [
     "Manager — Business Development",
     "Manager — Operations",

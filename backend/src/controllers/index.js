@@ -15,4 +15,5 @@ module.exports = {
   GalleryController: require("./gallery-controller"),
   SamparkController: require("./sampark-controller"),
   DocumentController: require("./document-controller"),
+  SiteImageController: require("./site-image-controller"),
 };

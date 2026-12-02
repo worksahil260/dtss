@@ -49,7 +49,7 @@ const ServicePage = () => {
         />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {industries.map((industry, index) => (
-            <Reveal key={industry.slug} delay={index * 50}>
+            <Reveal key={industry.slug} delay={index * 50} className="h-full">
               <ImageCard
                 image={industry.cardImage}
                 tag={industry.name}

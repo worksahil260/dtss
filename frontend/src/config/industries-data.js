@@ -1,8 +1,13 @@
 import frontend_paths from "@/config/frontend-route-paths";
 import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
-// "watch us service ..." corporate video embedded on dtss.in industry pages
-const corporateVideo = "https://www.youtube.com/watch?v=VufDd-QL1c0";
+// "watch us service ..." corporate video embedded on dtss.in industry pages.
+//
+// VIDEO PAUSED — set to null so no play overlay appears on any industry page
+// while the final footage is pending. Restore with:
+//   const corporateVideo = "https://www.youtube.com/watch?v=VufDd-QL1c0";
+const corporateVideo = null;
 
 const contactCta = (label) => ({ label, href: `${frontend_paths.CONTACT}#form` });
 
@@ -34,8 +39,8 @@ export const industries = [
     cardTitle: "Housekeeping that keeps the production floor running.",
     cardDescription:
       "We are experienced at delivering the specific requirements of manufacturing sites, from large multi-building campuses to smaller facilities.",
-    cardImage: dtssImage("img/our-solutions/manufacturing.jpg"),
-    banner: dtssImage("img/manufacturing-banner.jpg"),
+    cardImage: siteImage("industries/manufacturing.jpg"),
+    banner: siteImage("industries/manufacturing.jpg"),
     title: "Powering manufacturing excellence through CARE.",
     subcopy:
       "Integrated Facility Management solutions designed to strengthen compliance, improve operational reliability and enhance manufacturing productivity.",
@@ -104,43 +109,43 @@ export const industries = [
         title: "Production Support",
         description:
           "Our skilled teams support manufacturing operations through production floor management, dock leveller maintenance, forklift and industrial crane operations. With specialised expertise and structured processes, we help businesses maintain productivity and operational continuity.",
-        image: dtssImage("img/our-solutions/production-support.jpg"),
+        image: siteImage("solutions/manufacturing/production-support.jpg"),
       },
       {
         title: "Engineering & Energy Audit",
         description:
           "We conduct systematic engineering audits, energy assessments and periodic risk evaluations to identify operational gaps. Our solutions help improve equipment performance, strengthen compliance and optimise energy consumption.",
-        image: dtssImage("img/our-solutions/engineering-services.jpg"),
+        image: siteImage("solutions/manufacturing/energy-audit.jpg"),
       },
       {
         title: "Mechanised Cleaning & Hygiene",
         description:
           "Our specialised industrial cleaning solutions include truck-mounted road sweeping, mechanised floor cleaning and structured washroom management. We help maintain hygienic, safer and well-managed manufacturing environments.",
-        image: dtssImage("img/our-solutions/mechanised.jpg"),
+        image: siteImage("solutions/manufacturing/mechanized-cleaning.jpg"),
       },
       {
         title: "Utility Operations & Maintenance",
         description:
           "We provide comprehensive operations and maintenance support for critical plant utilities. Through preventive maintenance and systematic monitoring, we help enhance asset life, minimise downtime and optimise operational costs.",
-        image: dtssImage("img/our-solutions/utility.jpg"),
+        image: siteImage("solutions/manufacturing/utility-operations.jpg"),
       },
       {
         title: "Garden & Horticulture",
         description:
           "Our horticulture services include landscape maintenance, nursery management, irrigation and plant care, contributing to well-maintained and environmentally responsible industrial premises.",
-        image: dtssImage("img/our-solutions/gardening.jpg"),
+        image: siteImage("solutions/manufacturing/horticulture.jpg"),
       },
       {
         title: "Payroll Management",
         description:
           "We streamline workforce payroll administration through structured processes that support accurate, timely and efficient salary disbursement, reducing administrative complexities for businesses.",
-        image: dtssImage("img/our-solutions/payroll.jpg"),
+        image: siteImage("solutions/manufacturing/payroll.jpg"),
       },
       {
         title: "Pest Control Management",
         description:
           "Our customised pest management programmes help protect raw materials, finished products and manufacturing environments from pest-related risks, supporting hygiene standards and operational continuity.",
-        image: dtssImage("img/our-solutions/pest.jpg"),
+        image: siteImage("solutions/manufacturing/pest-control.jpg"),
       },
     ],
     expertise: {
@@ -181,8 +186,8 @@ export const industries = [
     cardTitle: "Safe, hygienic, GMP-compliant and audit-ready.",
     cardDescription:
       "Ensuring a safe, secured, hygienic and audit-ready facility by guaranteeing a safe environment for product making.",
-    cardImage: dtssImage("img/our-solutions/pharmaceutical.jpg"),
-    banner: dtssImage("img/Pharma.jpg"),
+    cardImage: siteImage("industries/pharmaceuticals.jpg"),
+    banner: siteImage("industries/pharmaceuticals.jpg"),
     video: corporateVideo,
     title: "Precision in every process. CARE in every operation.",
     subcopy:
@@ -384,8 +389,8 @@ export const industries = [
     cardTitle: "Better patient care. Fewer hospital-acquired infections.",
     cardDescription:
       "The greatest success we know is to help the healthcare industry succeed in providing community care and public well-being.",
-    cardImage: dtssImage("img/our-solutions/health-care.jpg"),
-    banner: dtssImage("img/Healthcare.jpg"),
+    cardImage: siteImage("industries/healthcare.jpg"),
+    banner: siteImage("industries/healthcare.jpg"),
     title: "Better healthcare begins with better CARE.",
     subcopy:
       "Specialised Integrated Facility Management solutions designed to strengthen infection prevention, enhance patient experience and support uninterrupted healthcare operations.",
@@ -464,19 +469,19 @@ export const industries = [
         title: "Patient Care & Infection Control",
         description:
           "Our trained healthcare support teams follow defined hygiene and infection prevention protocols to minimise cross-contamination risks and maintain safer environments for patients, medical professionals and visitors.",
-        image: dtssImage("img/our-solutions/patient.jpg"),
+        image: siteImage("solutions/healthcare/patient-care.jpg"),
       },
       {
         title: "Laundry Operations & Linen Management",
         description:
           "We support efficient hospital linen management through structured collection, washing, handling and distribution processes, maintaining hygiene standards and ensuring timely availability.",
-        image: dtssImage("img/our-solutions/medical.jpg"),
+        image: siteImage("solutions/healthcare/laundry.jpg"),
       },
       {
         title: "Airborne Infection Control",
         description:
           "Our airborne infection control solutions incorporate Upper-Room Ultraviolet Germicidal Irradiation (UVGI) technology to help reduce airborne transmission risks and support safer indoor environments.",
-        image: dtssImage("img/our-solutions/airborne.jpg"),
+        image: siteImage("solutions/healthcare/airborne.jpg"),
       },
       {
         title: "Mechanised Cleaning & Hygiene",
@@ -488,25 +493,25 @@ export const industries = [
         title: "Engineering Services",
         description:
           "Our planned maintenance and engineering solutions support the performance and reliability of essential hospital infrastructure, helping minimise unexpected breakdowns and operational disruptions.",
-        image: dtssImage("img/our-solutions/engineering-services.jpg"),
+        image: siteImage("solutions/healthcare/energy-audit.jpg"),
       },
       {
         title: "Waste Management",
         description:
           "We support the segregation and safe handling of biomedical waste in accordance with applicable regulatory requirements and hospital-defined protocols.",
-        image: dtssImage("img/our-solutions/waste.jpg"),
+        image: siteImage("solutions/healthcare/waste-management.jpg"),
       },
       {
         title: "Garden & Horticulture",
         description:
           "Our landscaping and horticulture services help maintain welcoming green spaces that contribute to a comfortable and positive healthcare environment for patients, staff and visitors.",
-        image: dtssImage("img/our-solutions/gardening.jpg"),
+        image: siteImage("solutions/healthcare/horticulture.jpg"),
       },
       {
         title: "Pest Control Management",
         description:
           "Our preventive pest management solutions help maintain hygienic healthcare environments through regular monitoring and controlled interventions, reducing pest-related health and contamination risks.",
-        image: dtssImage("img/our-solutions/pest.jpg"),
+        image: siteImage("solutions/healthcare/pest-control.jpg"),
       },
     ],
     expertise: {
@@ -573,8 +578,8 @@ export const industries = [
     cardTitle: "Workplaces that impress clients and retain talent.",
     cardDescription:
       "Underpinned by leading technology and flawless service excellence for commercial and co-working spaces.",
-    cardImage: dtssImage("img/our-solutions/commercial-spaces.jpg"),
-    banner: dtssImage("img/Commercial Space.jpg"),
+    cardImage: siteImage("industries/commercial.jpg"),
+    banner: siteImage("industries/commercial.jpg"),
     video: corporateVideo,
     title: "Transforming workplaces. Elevating experiences through CARE.",
     subcopy:
@@ -655,37 +660,37 @@ export const industries = [
         title: "Cleaning Solutions",
         description:
           "Our specialised cleaning solutions include smart surface disinfection, Life Shield and floor care programmes. Through structured hygiene practices and appropriate cleaning technologies, we help reduce cross-contamination risks and maintain healthier workplace environments.",
-        image: dtssImage("img/our-solutions/smart-surface-disinfection.jpg"),
+        image: siteImage("solutions/commercial-spaces/cleaning-solutions.jpg"),
       },
       {
         title: "Engineering Services",
         description:
           "Our planned maintenance and engineering solutions support the performance of critical building systems. Regular inspections, preventive maintenance and timely interventions help extend asset life and minimise unexpected operational disruptions.",
-        image: dtssImage("img/our-solutions/engineering-services.jpg"),
+        image: siteImage("solutions/commercial-spaces/engineering.jpg"),
       },
       {
         title: "Business Support Solutions",
         description:
           "We deliver professional workplace support services, including front desk management, helpdesk operations, mailroom management, transportation assistance, concierge and pantry services, creating a seamless experience for employees and visitors.",
-        image: dtssImage("img/our-solutions/support.jpg"),
+        image: siteImage("solutions/commercial-spaces/business-support-solutions.jpg"),
       },
       {
         title: "Gardening & Landscaping Solutions",
         description:
           "Our landscaping solutions encompass landscape design, garden maintenance and the upkeep of outdoor spaces. We help create welcoming, aesthetically pleasing and well-maintained commercial environments.",
-        image: dtssImage("img/our-solutions/gardening.jpg"),
+        image: siteImage("solutions/commercial-spaces/horticulture.jpg"),
       },
       {
         title: "Mechanised Cleaning & Hygiene",
         description:
           "Through advanced cleaning equipment, mechanisation and standardised procedures, we maintain consistent hygiene standards across workspaces, common areas and high-footfall zones while improving cleaning productivity and resource efficiency.",
-        image: dtssImage("img/our-solutions/mechanised.jpg"),
+        image: siteImage("solutions/commercial-spaces/mechanized-cleaning.jpg"),
       },
       {
         title: "Pest Management Solutions",
         description:
           "Our customised pest management programmes combine preventive measures, regular monitoring and controlled interventions to help maintain hygienic, safe and well-managed commercial premises.",
-        image: dtssImage("img/our-solutions/pest.jpg"),
+        image: siteImage("solutions/commercial-spaces/pest-management.jpg"),
       },
     ],
     expertise: {
@@ -771,8 +776,8 @@ export const industries = [
     cardTitle: "Zero dust. Zero downtime. Zero surprises.",
     cardDescription:
       "A customised facility management programme that not only protects the infrastructure but also ensures business continuity.",
-    cardImage: dtssImage("img/our-solutions/data-centers-img.jpg"),
-    banner: dtssImage("img/Data_Center.jpg"),
+    cardImage: siteImage("industries/data-centrres.jpg"),
+    banner: siteImage("industries/data-centrres.jpg"),
     video: corporateVideo,
     title: "Powering critical infrastructure through CARE.",
     subcopy:
@@ -853,31 +858,31 @@ export const industries = [
         title: "Asset Operations & Maintenance",
         description:
           "Our specialised technical teams manage essential infrastructure, including chiller systems, fire control systems, CCTV, water panels and pumps. Preventive and predictive maintenance help improve asset performance, extend equipment life and minimise unplanned disruptions.",
-        image: dtssImage("img/our-solutions/asset.jpg"),
+        image: siteImage("solutions/data-centres/asset-operations.jpg"),
       },
       {
         title: "Smart Dust Free Programme",
         description:
           "Our structured dust management programme combines mechanised sweeping, specialised floor cleaning and controlled cleaning practices to minimise particulate contamination. These solutions help protect sensitive equipment and maintain appropriate environmental conditions across critical server areas.",
-        image: dtssImage("img/our-solutions/pharmaceutical.jpg"),
+        image: siteImage("solutions/data-centres/smart-dust-free-programme.jpg"),
       },
       {
         title: "Energy Management",
         description:
           "Our energy management solutions focus on power infrastructure readiness through regular inspections, system changeovers, synchronisation, fuel availability and battery condition monitoring. Periodic power quality assessments help identify efficiency improvement opportunities and support reliable operations.",
-        image: dtssImage("img/our-solutions/data.jpg"),
+        image: siteImage("solutions/data-centres/energy-management.jpg"),
       },
       {
         title: "Pest Management Solutions",
         description:
           "We implement preventive pest management programmes through regular monitoring, entry-point management, responsible waste handling and controlled material movement. Specialised rodent and bird control measures help protect critical infrastructure and maintain facility hygiene.",
-        image: dtssImage("img/our-solutions/pest.jpg"),
+        image: siteImage("solutions/data-centres/pest-control.jpg"),
       },
       {
         title: "Fire Protection",
         description:
           "Our fire protection services support the monitoring and maintenance of fire alarms, hydrant systems and gas suppression systems. With a three-level protection approach covering the building, room and rack, we help strengthen fire safety preparedness across data centre environments.",
-        image: dtssImage("img/our-solutions/fire.jpg"),
+        image: siteImage("solutions/data-centres/fire-protection.jpg"),
       },
     ],
     expertise: {
@@ -956,8 +961,8 @@ export const industries = [
     cardTitle: "Safer, cleaner and smarter living spaces.",
     cardDescription:
       "A tailor-made solution to create safer, cleaner and smarter living spaces for gated communities and townships.",
-    cardImage: dtssImage("img/our-solutions/residential.jpg"),
-    banner: dtssImage("img/Residental.jpg"),
+    cardImage: siteImage("industries/residential.jpg"),
+    banner: siteImage("industries/residential.jpg"),
     video: corporateVideo,
     title: "Elevating everyday living through CARE.",
     subcopy:
@@ -1038,31 +1043,31 @@ export const industries = [
         title: "Gardening & Grounds Maintenance",
         description:
           "Our specialised horticulture solutions include landscape design, garden upkeep, playground maintenance and cleaning of water features. We help preserve the visual appeal and functionality of outdoor spaces across residential communities.",
-        image: dtssImage("img/our-solutions/gardening.jpg"),
+        image: siteImage("solutions/residential/garden.jpg"),
       },
       {
         title: "Pest Management Solutions",
         description:
           "Our integrated pest management programmes combine preventive measures, regular monitoring and targeted interventions to maintain hygienic residential environments without compromising the aesthetics of the premises.",
-        image: dtssImage("img/our-solutions/pest.jpg"),
+        image: siteImage("solutions/residential/pest-control.jpg"),
       },
       {
         title: "Mosquito Control",
         description:
           "Our mosquito management solutions focus on identifying breeding areas, preventive treatments and regular monitoring. Through systematic interventions, we help minimise mosquito-related concerns and support healthier community environments.",
-        image: dtssImage("img/our-solutions/residential.jpg"),
+        image: siteImage("solutions/residential/mosquito-control.jpg"),
       },
       {
         title: "Clubhouse Management",
         description:
           "We support the efficient management of clubhouse facilities, including gymnasiums, swimming pools, sports amenities, cafés and concierge services. Our coordinated approach helps maintain welcoming and well-managed recreational spaces for residents.",
-        image: dtssImage("img/our-solutions/club.jpg"),
+        image: siteImage("solutions/residential/clubhouse-management.jpg"),
       },
       {
         title: "Cleaning Solutions",
         description:
           "Our specialised cleaning solutions incorporate mechanised cleaning, smart surface disinfection, floor care and UV-based airborne infection control where appropriate. These solutions support consistent hygiene standards across common areas and shared residential spaces.",
-        image: dtssImage("img/our-solutions/mechanised.jpg"),
+        image: siteImage("solutions/residential/cleaning-solutions.jpg"),
       },
     ],
     expertise: {
@@ -1139,8 +1144,8 @@ export const industries = [
     cardTitle: "Campuses that feel like a home away from home.",
     cardDescription:
       "We take ownership of your non-core activities so that parents, students and staff experience a clean, hygienic, infection-free campus.",
-    cardImage: dtssImage("img/our-solutions/education.jpg"),
-    banner: dtssImage("img/education-banner.jpg"),
+    cardImage: siteImage("industries/educational.jpg"),
+    banner: siteImage("industries/educational.jpg"),
     video: corporateVideo,
     title: "Nurturing better learning environments through CARE.",
     subcopy:
@@ -1222,19 +1227,19 @@ export const industries = [
         title: "Airborne Infection Prevention & Control",
         description:
           "Our airborne infection prevention solutions incorporate Upper-Air Germicidal Ultraviolet (GUV) technology, where appropriate, to help reduce the risk of airborne pathogen transmission and support healthier indoor learning environments.",
-        image: dtssImage("img/our-solutions/airborne-infection-prevention-and-control.jpg"),
+        image: siteImage("solutions/education/airborne-infection-prevention.jpg"),
       },
       {
         title: "Support Services",
         description:
           "We manage essential non-academic operations, including horticulture, landscaping, sports facility upkeep, payroll administration and workforce management. Our integrated approach helps institutions simplify operations while focusing on academic excellence.",
-        image: dtssImage("img/our-solutions/support.jpg"),
+        image: siteImage("solutions/education/support-service.jpg"),
       },
       {
         title: "Pest Management",
         description:
           "Our specialised pest management programmes are designed around the sensitive requirements of educational environments. Through preventive measures, controlled treatments and regular monitoring, we help maintain campus hygiene while prioritising student and staff safety.",
-        image: dtssImage("img/our-solutions/pest-management.jpg"),
+        image: siteImage("solutions/education/pest-control.jpg"),
       },
       {
         title: "Building Maintenance",
@@ -1246,19 +1251,19 @@ export const industries = [
         title: "Smart Surface Disinfection Programme",
         description:
           "Our structured cleaning and washroom management programmes focus on frequently touched surfaces, shared spaces and scheduled deep cleaning. These solutions help maintain consistent hygiene standards across educational facilities.",
-        image: dtssImage("img/our-solutions/smart-surface-disinfection.jpg"),
+        image: siteImage("solutions/education/smart-surface-disinfection.jpg"),
       },
       {
         title: "Engineering Services",
         description:
           "Our planned maintenance and engineering solutions support the performance and longevity of essential campus infrastructure. Regular inspections and preventive maintenance help minimise unexpected breakdowns and disruptions to academic activities.",
-        image: dtssImage("img/our-solutions/engineering-services.jpg"),
+        image: siteImage("solutions/education/engineering.jpg"),
       },
       {
         title: "Advanced Antimicrobial Treatment",
         description:
           "Our specialised antimicrobial surface treatment programmes complement routine cleaning and disinfection practices, supporting enhanced surface hygiene across classrooms, common areas and frequently used facilities.",
-        image: dtssImage("img/our-solutions/engineering-services.jpg"),
+        image: siteImage("solutions/education/advanced-anti-microbial.jpg"),
       },
     ],
     expertise: {

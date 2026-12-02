@@ -21,7 +21,7 @@ const IfmIndexPage = () => {
       <Section className="bg-neutral-50">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ifmPages.map((page, index) => (
-            <Reveal key={page.slug} delay={index * 60}>
+            <Reveal key={page.slug} delay={index * 60} className="h-full">
               <ImageCard
                 image={page.banner}
                 tag={page.eyebrow}

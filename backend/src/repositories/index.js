@@ -19,4 +19,5 @@ module.exports = {
   SamparkIssueRepo: require("./sampark-issue-repo"),
   DocumentGroupRepo: require("./document-repo").DocumentGroupRepo,
   DocumentRepo: require("./document-repo").DocumentRepo,
+  SiteImageRepo: require("./site-image-repo"),
 };
