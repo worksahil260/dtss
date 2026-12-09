@@ -237,7 +237,7 @@ export const sisGroup = {
       "We are the only NSE/BSE-listed security service company in India, and one of the few companies to hold a PSARA (Private Security Agencies Regulation Act, 2005) licence. We are the backbone of various giants and unicorns around the world for their security, surveillance and logistics.",
     ],
     logo: dtssImage("img/SiS_Group-LOgo.jpg"),
-    image: dtssImage("img/group-numbers-stock-img-new-updated-v1.jpg"),
+    image: siteImage("about/sis-market-leader.jpg"),
   },
   achievements: {
     eyebrow: "Our achievements",

@@ -7,7 +7,7 @@ import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import frontend_paths, { servicePath } from "@/config/frontend-route-paths";
 import { serviceStats, services, servicesIndex } from "@/config/services-data";
-import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 const ServicesPage = () => {
   return (
@@ -17,7 +17,7 @@ const ServicesPage = () => {
         title={servicesIndex.title}
         description={servicesIndex.description}
         breadcrumbs={[{ label: "Services" }]}
-        image={dtssImage("img/Soft_Services.jpg")}
+        image={siteImage("services/services-index.jpg")}
         imageAlt="DTSS service lines"
         stats={serviceStats}
       />

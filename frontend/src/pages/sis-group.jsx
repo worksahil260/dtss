@@ -24,7 +24,7 @@ const SisGroupPage = () => {
         secondaryCta={{ label: "DTSS overview", href: frontend_paths.ABOUT }}
       />
 
-      <IntroBlock eyebrow={intro.eyebrow} title={intro.title} paragraphs={intro.paragraphs} image={intro.image} imageAlt="SIS Group at a glance">
+      <IntroBlock eyebrow={intro.eyebrow} title={intro.title} paragraphs={intro.paragraphs} image={intro.image} imageAlt="SIS Group at a glance" graphic>
         <div className="mt-8 flex flex-wrap items-center gap-6">
           <img src={intro.logo} alt="SIS Group" className="h-14 w-auto rounded-md border border-ink/10 bg-white object-contain p-2" loading="lazy" />
           <CtaButton {...cta} variant="outline" />

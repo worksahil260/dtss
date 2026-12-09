@@ -1,11 +1,11 @@
-import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 export const contactPage = {
   eyebrow: "Contact",
   title: "Tell us the site. We will bring the practice lead.",
   description:
     "Share your site details and a sector specialist, not a salesperson, will get back to you within one working day. Or walk into any of our 20+ offices across India.",
-  banner: dtssImage("img/manufacturing-banner.jpg"),
+  banner: siteImage("resources/contact_us.jpg"),
 };
 
 const company = "Dusters Total Solutions Services Pvt. Ltd.";

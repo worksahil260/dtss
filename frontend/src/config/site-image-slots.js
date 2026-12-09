@@ -92,25 +92,25 @@ export const siteImageSlots = [
     "imageKey": "industry.pharmaceutical.solution.mechanised-cleaning-hygiene",
     "label": "Pharmaceutical — Mechanised Cleaning & Hygiene",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/mechanised.jpg"
+    "defaultUrl": "images/solutions/pharmaceutical/mechanised-cleaning.jpg"
   },
   {
     "imageKey": "industry.pharmaceutical.solution.cleanroom-solutions",
     "label": "Pharmaceutical — Cleanroom Solutions",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/pharmaceutical.jpg"
+    "defaultUrl": "images/solutions/pharmaceutical/cleanroom-solutions.jpg"
   },
   {
     "imageKey": "industry.pharmaceutical.solution.robotic-cleaning",
     "label": "Pharmaceutical — Robotic Cleaning",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/robot.jpg"
+    "defaultUrl": "images/solutions/pharmaceutical/robotic-cleaning.jpg"
   },
   {
     "imageKey": "industry.pharmaceutical.solution.production-support-services",
     "label": "Pharmaceutical — Production Support Services",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/production-support.jpg"
+    "defaultUrl": "images/solutions/pharmaceutical/production-support.jpg"
   },
   {
     "imageKey": "industry.pharmaceutical.solution.m-e-solutions",
@@ -122,13 +122,13 @@ export const siteImageSlots = [
     "imageKey": "industry.pharmaceutical.solution.integrated-facility-management-services",
     "label": "Pharmaceutical — Integrated Facility Management Services",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/integrated-facility.jpg"
+    "defaultUrl": "images/solutions/pharmaceutical/integrated-facility.jpg"
   },
   {
     "imageKey": "industry.pharmaceutical.solution.pest-management-solutions",
     "label": "Pharmaceutical — Pest Management Solutions",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/pest.jpg"
+    "defaultUrl": "images/solutions/pharmaceutical/pest-management.jpg"
   },
   {
     "imageKey": "industry.healthcare.banner",
@@ -386,7 +386,7 @@ export const siteImageSlots = [
     "imageKey": "industry.education.solution.building-maintenance",
     "label": "Education — Building Maintenance",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/building.jpg"
+    "defaultUrl": "images/solutions/education/building-maintenance.jpg"
   },
   {
     "imageKey": "industry.education.solution.smart-surface-disinfection-programme",
@@ -446,7 +446,7 @@ export const siteImageSlots = [
     "imageKey": "service.production-support-services.banner",
     "label": "Production Support Services — banner",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/Production%20support%20services.jpg"
+    "defaultUrl": "images/services/production-support-services.jpg"
   },
   {
     "imageKey": "service.production-support-services.icon",
@@ -551,6 +551,18 @@ export const siteImageSlots = [
     "defaultUrl": "images/ifm-2-0/digitisation.jpg"
   },
   {
+    "imageKey": "ifm.digitisation.applications",
+    "label": "Digitisation — applications side image",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/resources/digi_banner_02.jpeg"
+  },
+  {
+    "imageKey": "ifm.digitisation.customer",
+    "label": "Digitisation — customer experience side image",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/resources/digi_banner_01.jpeg"
+  },
+  {
     "imageKey": "ifm.automation.banner",
     "label": "Automation — banner",
     "groupName": "IFM 2.0",
@@ -614,7 +626,7 @@ export const siteImageSlots = [
     "imageKey": "home.group",
     "label": "Homepage — SIS Group",
     "groupName": "Homepage",
-    "defaultUrl": "https://dtss.in/img/group-numbers-stock-img-new-updated-v1.jpg"
+    "defaultUrl": "images/about/sis-market-leader.jpg"
   },
   {
     "imageKey": "about.hero",
@@ -657,6 +669,30 @@ export const siteImageSlots = [
     "label": "Case studies — banner",
     "groupName": "Other pages",
     "defaultUrl": "images/resources/case-studies.jpg"
+  },
+  {
+    "imageKey": "contact.banner",
+    "label": "Contact — banner",
+    "groupName": "Other pages",
+    "defaultUrl": "images/resources/contact_us.jpg"
+  },
+  {
+    "imageKey": "ifm.index.banner",
+    "label": "IFM 2.0 index — banner",
+    "groupName": "IFM 2.0",
+    "defaultUrl": "images/ifm-2-0/ifm-index.jpg"
+  },
+  {
+    "imageKey": "industries.index.banner",
+    "label": "Industries index — banner",
+    "groupName": "Industries",
+    "defaultUrl": "images/industries/industries-index.jpg"
+  },
+  {
+    "imageKey": "services.index.banner",
+    "label": "Services index — banner",
+    "groupName": "Services",
+    "defaultUrl": "images/services/services-index.jpg"
   }
 ];
 

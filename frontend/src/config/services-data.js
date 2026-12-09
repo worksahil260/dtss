@@ -383,7 +383,7 @@ export const services = [
     name: "Production Support Services",
     short: "Supporting manufacturing productivity through skilled manpower and outcome-based solutions.",
     icon: dtssImage("img/our-services/production-services.png"),
-    banner: dtssImage("img/Production support services.jpg"),
+    banner: siteImage("services/production-support-services.jpg"),
     title: "Keeping production moving through CARE.",
     subcopy:
       "Customised production support solutions designed to enhance workforce productivity, operational consistency and manufacturing efficiency.",

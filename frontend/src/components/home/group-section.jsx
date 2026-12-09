@@ -4,7 +4,7 @@ import Section from "@/components/common/section";
 import StatItem from "@/components/common/stat-item";
 import { groupSection } from "@/config/home-data";
 import { cn } from "@/lib/utils";
-import { SIDE_IMAGE_ASPECT } from "@/lib/media";
+import { SIDE_GRAPHIC_FRAME } from "@/lib/media";
 
 const GroupSection = () => {
   const { eyebrow, title, description, image, imageAlt, stats, cta, secondaryCta } = groupSection;
@@ -13,7 +13,7 @@ const GroupSection = () => {
     <Section id="about">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal className="group overflow-hidden rounded-2xl">
-          <img src={image} alt={imageAlt} loading="lazy" className={cn(SIDE_IMAGE_ASPECT, "w-full object-cover transition-transform duration-700 group-hover:scale-105")} />
+          <img src={image} alt={imageAlt} loading="lazy" className={cn(SIDE_GRAPHIC_FRAME)} />
         </Reveal>
         <Reveal delay={120}>
           <p className="mb-3 text-xs font-semibold tracking-[0.2em] uppercase text-brand">

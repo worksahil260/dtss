@@ -27,7 +27,7 @@ export const heroData = {
     "Delivering smarter, safer and more efficient facility operations through skilled people, advanced technology and industry-specific expertise.",
   primaryCta: { label: "Explore our solutions", href: frontend_paths.SERVICES },
   secondaryCta: { label: "Book a free facility audit", href: `${frontend_paths.CONTACT}#form` },
-  image: dtssImage("img/our-solutions/manufacturing.jpg"),
+  image: siteImage("home-page/home-page-ifm.jpg"),
   imageAlt: "DTSS operator running a scrubber drier on a production floor",
 };
 
@@ -429,7 +429,7 @@ export const groupSection = {
   title: "Part of SIS Group. Built for critical operations.",
   description:
     "DTSS is the facility management arm of SIS Group, one of India's largest security, facility management and cash logistics companies. That means institutional balance-sheet strength, group-level compliance and a bench of trained people that no standalone operator can match.",
-  image: dtssImage("img/group-numbers-stock-img-new-updated-v1.jpg"),
+  image: siteImage("about/sis-market-leader.jpg"),
   imageAlt: "SIS Group at a glance",
   stats: [
     { value: "280K+", label: "People across SIS Group" },

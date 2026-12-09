@@ -5,7 +5,7 @@ import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import VideoModal from "@/components/common/video-modal";
 import { cn } from "@/lib/utils";
-import { SIDE_IMAGE_ASPECT } from "@/lib/media";
+import { SIDE_GRAPHIC_FRAME, SIDE_IMAGE_ASPECT } from "@/lib/media";
 
 // two-column copy + image block, optionally with a check list under the paragraphs
 // and a play overlay that opens `videoUrl` in a modal
@@ -20,6 +20,9 @@ const IntroBlock = ({
   videoUrl,
   videoLabel = "Watch the video",
   reverse = false,
+  // the image is a diagram/infographic rather than a photo, so it must not be
+  // cropped — see SIDE_GRAPHIC_FRAME
+  graphic = false,
   className,
   children,
 }) => {
@@ -61,7 +64,11 @@ const IntroBlock = ({
                 src={image}
                 alt={imageAlt || title}
                 loading="lazy"
-                className={cn(SIDE_IMAGE_ASPECT, "w-full object-cover transition-transform duration-700 group-hover:scale-105")}
+                className={cn(
+                  graphic
+                    ? SIDE_GRAPHIC_FRAME
+                    : [SIDE_IMAGE_ASPECT, "w-full object-contain transition-transform duration-700 group-hover:scale-105"],
+                )}
               />
               {hasVideo && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/40 text-white transition-colors group-hover:bg-ink/50">

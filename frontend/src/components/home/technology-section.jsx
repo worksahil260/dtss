@@ -23,7 +23,7 @@ const TechnologySection = () => {
             src={image}
             alt={imageAlt}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
           />
         </Reveal>
         <ul className="divide-y divide-ink/10">

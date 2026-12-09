@@ -5,7 +5,7 @@ import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import { ifmPath } from "@/config/frontend-route-paths";
 import { ifmPages } from "@/config/ifm-data";
-import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 const IfmIndexPage = () => {
   return (
@@ -15,7 +15,7 @@ const IfmIndexPage = () => {
         title="Machines on the floor. Data in the boardroom."
         description="Mechanisation lowers cost and variance. Digitisation makes it visible. ESG, compliance and flexible commercial models come standard with every DTSS contract."
         breadcrumbs={[{ label: "IFM 2.0" }]}
-        image={dtssImage("img/automation-banner.jpg")}
+        image={siteImage("ifm-2-0/ifm-index.jpg")}
         imageAlt="Robotic cleaning by DTSS"
       />
       <Section className="bg-neutral-50">

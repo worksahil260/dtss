@@ -5,7 +5,7 @@ import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import { industryPath } from "@/config/frontend-route-paths";
 import { industries, industriesIndex } from "@/config/industries-data";
-import dtssImage from "@/utils/dtss-image";
+import siteImage from "@/utils/site-image";
 
 const IndustriesPage = () => {
   return (
@@ -15,7 +15,7 @@ const IndustriesPage = () => {
         title={industriesIndex.title}
         description={industriesIndex.description}
         breadcrumbs={[{ label: "Industries" }]}
-        image={dtssImage("img/home-banner.jpg")}
+        image={siteImage("industries/industries-index.jpg")}
         imageAlt="DTSS on site"
       />
       <Section className="bg-neutral-50">

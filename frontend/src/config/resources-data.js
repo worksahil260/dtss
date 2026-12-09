@@ -101,52 +101,52 @@ export const caseStudies = [
       },
     ],
   },
-  {
-    slug: "it-client",
-    title: "Transforming IFM services in an IT client",
-    sector: "IT / ITES",
-    image: dtssImage("img/case-studies/it-client.jpg"),
-    summary: "Single service partner, 7% saving on total IFM cost and attrition cut by 75%.",
-    keyDetails: [
-      { label: "Total area", value: "0.55 mn sq. ft." },
-      { label: "Total manpower", value: "200" },
-      { label: "Serving since", value: "2018" },
-    ],
-    scope: [
-      { title: "Engineering Services", description: "O&M, AMC and vendor management, R&M, DG set, HVAC, fire alarm systems and elevators." },
-      { title: "Soft Services", description: "Cleaning services, consumables, machinery, tools and tackles." },
-      { title: "Pest Control Services", description: "Regular disinfestation and rodent control, disinfection services." },
-      { title: "Supply Chain Management", description: "Procurement of engineering, housekeeping, office / stationery and pantry supplies." },
-      { title: "Horticulture", description: "Gardening — indoor and outdoor areas." },
-    ],
-    transformations: [
-      {
-        challenge: "Multiple vendors for multiple services",
-        solution: "Single service partner for all services.",
-        value: ["One SPOC for all services", "Self-delivered solution"],
-      },
-      {
-        challenge: "Cost optimisation",
-        solution: "7% saving on total IFM cost from the start of the contract.",
-        value: ["7% cost optimisation across resources, AMC, spares and consumables"],
-      },
-      {
-        challenge: "Wage disbursement issues with vendors",
-        solution: "E-invoicing and one pay date for all staff — the 2nd of every month.",
-        value: ["Enhanced business control", "Compliance management"],
-      },
-      {
-        challenge: "Operational efficiency",
-        solution: "Digitisation with e-checklist, carbon-footprint reduction initiative, CSAT and quality audits.",
-        value: ["Digitised IFM model", "Skilling and upskilling for better service quality", "ISO certification on IFM obtained for the client"],
-      },
-      {
-        challenge: "High attrition of manpower",
-        solution: "Retention improved and attrition reduced to 14% per annum — a 75% reduction.",
-        value: ["Increased employee retention", "Better service quality"],
-      },
-    ],
-  },
+  // {
+  //   slug: "it-client",
+  //   title: "Transforming IFM services in an IT client",
+  //   sector: "IT / ITES",
+  //   image: dtssImage("img/case-studies/it-client.jpg"),
+  //   summary: "Single service partner, 7% saving on total IFM cost and attrition cut by 75%.",
+  //   keyDetails: [
+  //     { label: "Total area", value: "0.55 mn sq. ft." },
+  //     { label: "Total manpower", value: "200" },
+  //     { label: "Serving since", value: "2018" },
+  //   ],
+  //   scope: [
+  //     { title: "Engineering Services", description: "O&M, AMC and vendor management, R&M, DG set, HVAC, fire alarm systems and elevators." },
+  //     { title: "Soft Services", description: "Cleaning services, consumables, machinery, tools and tackles." },
+  //     { title: "Pest Control Services", description: "Regular disinfestation and rodent control, disinfection services." },
+  //     { title: "Supply Chain Management", description: "Procurement of engineering, housekeeping, office / stationery and pantry supplies." },
+  //     { title: "Horticulture", description: "Gardening — indoor and outdoor areas." },
+  //   ],
+  //   transformations: [
+  //     {
+  //       challenge: "Multiple vendors for multiple services",
+  //       solution: "Single service partner for all services.",
+  //       value: ["One SPOC for all services", "Self-delivered solution"],
+  //     },
+  //     {
+  //       challenge: "Cost optimisation",
+  //       solution: "7% saving on total IFM cost from the start of the contract.",
+  //       value: ["7% cost optimisation across resources, AMC, spares and consumables"],
+  //     },
+  //     {
+  //       challenge: "Wage disbursement issues with vendors",
+  //       solution: "E-invoicing and one pay date for all staff — the 2nd of every month.",
+  //       value: ["Enhanced business control", "Compliance management"],
+  //     },
+  //     {
+  //       challenge: "Operational efficiency",
+  //       solution: "Digitisation with e-checklist, carbon-footprint reduction initiative, CSAT and quality audits.",
+  //       value: ["Digitised IFM model", "Skilling and upskilling for better service quality", "ISO certification on IFM obtained for the client"],
+  //     },
+  //     {
+  //       challenge: "High attrition of manpower",
+  //       solution: "Retention improved and attrition reduced to 14% per annum — a 75% reduction.",
+  //       value: ["Increased employee retention", "Better service quality"],
+  //     },
+  //   ],
+  // },
   {
     slug: "multi-location-it-client",
     title: "Transforming IFM services in a large multi-location IT client",

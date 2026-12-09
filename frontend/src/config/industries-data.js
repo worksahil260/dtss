@@ -259,25 +259,25 @@ export const industries = [
         title: "Mechanised Cleaning & Hygiene",
         description:
           "Our mechanised cleaning solutions use specialised equipment, approved cleaning agents and defined procedures to maintain hygiene, minimise manual exposure and support contamination control across pharmaceutical facilities.",
-        image: dtssImage("img/our-solutions/mechanised.jpg"),
+        image: siteImage("solutions/pharmaceutical/mechanised-cleaning.jpg"),
       },
       {
         title: "Cleanroom Solutions",
         description:
           "Dedicated equipment, trained professionals and standardised cleaning protocols help maintain the required hygiene standards across sensitive and high-risk pharmaceutical environments.",
-        image: dtssImage("img/our-solutions/pharmaceutical.jpg"),
+        image: siteImage("solutions/pharmaceutical/cleanroom-solutions.jpg"),
       },
       {
         title: "Robotic Cleaning",
         description:
           "Technology-driven robotic cleaning supports consistent cleaning performance, improved productivity and reduced manual intervention. Digital reporting provides greater visibility into cleaning activities and supports audit documentation.",
-        image: dtssImage("img/our-solutions/robot.jpg"),
+        image: siteImage("solutions/pharmaceutical/robotic-cleaning.jpg"),
       },
       {
         title: "Production Support Services",
         description:
           "Our integrated production support solutions bring skilled manpower, structured supervision and real-time operational reporting together under a single management platform.",
-        image: dtssImage("img/our-solutions/production-support.jpg"),
+        image: siteImage("solutions/pharmaceutical/production-support.jpg"),
       },
       {
         title: "M&E Solutions",
@@ -289,13 +289,13 @@ export const industries = [
         title: "Integrated Facility Management Services",
         description:
           "We bring housekeeping, engineering, security, waste management and other essential facility services together under one integrated delivery model, simplifying management and strengthening accountability.",
-        image: dtssImage("img/our-solutions/integrated-facility.jpg"),
+        image: siteImage("solutions/pharmaceutical/integrated-facility.jpg"),
       },
       {
         title: "Pest Management Solutions",
         description:
           "Our customised pest management programmes focus on preventive measures, monitoring and controlled interventions to minimise contamination risks and protect pharmaceutical materials, products and infrastructure.",
-        image: dtssImage("img/our-solutions/pest.jpg"),
+        image: siteImage("solutions/pharmaceutical/pest-management.jpg"),
       },
     ],
     expertise: {
@@ -1245,7 +1245,7 @@ export const industries = [
         title: "Building Maintenance",
         description:
           "Our Computerised Maintenance Management System (CMMS) supports systematic maintenance planning, asset tracking and service documentation. Experienced professionals help maintain building infrastructure and improve operational efficiency.",
-        image: dtssImage("img/our-solutions/building.jpg"),
+        image: siteImage("solutions/education/building-maintenance.jpg"),
       },
       {
         title: "Smart Surface Disinfection Programme",
