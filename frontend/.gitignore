@@ -22,6 +22,11 @@ lerna-debug.log*
 .env
 .env.*
 !.env.example
+# the two build-mode files hold public site URLs, not secrets, and both CI and
+# every developer need them to build for the right environment — so they are
+# tracked on purpose
+!.env.staging
+!.env.production
 
 # editor / os
 .vscode/*

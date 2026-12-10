@@ -22,10 +22,12 @@ const persistor = persistStore(store);
 //
 // It fails quietly when there is no cookie — which is the normal case for a
 // public visitor, who should never notice this ran at all.
-store.dispatch(RestoreSession());
+store.dispatch(RestoreSession()); 
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    {/* No metadata provider needed: <SEO /> renders <title>/<meta>/<link>
+        bare and React 19 hoists them into <head> on its own. */}
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <RouterProvider router={router} />

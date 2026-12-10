@@ -27,4 +27,12 @@
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+
+  # robots.txt and sitemap.xml are rewritten by every build and carry no hash,
+  # so a cached copy survives a deploy and keeps serving the previous
+  # environment's rules. That is how a staging robots.txt ends up live — or a
+  # sitemap keeps advertising URLs that have been removed.
+  <FilesMatch "^(robots\.txt|sitemap\.xml)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
 </IfModule>

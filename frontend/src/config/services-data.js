@@ -1,6 +1,7 @@
 import frontend_paths from "@/config/frontend-route-paths";
 import dtssImage from "@/utils/dtss-image";
 import siteImage from "@/utils/site-image";
+import { serviceFaqs } from "@/config/service-faqs";
 
 const contactCta = (label) => ({ label, href: `${frontend_paths.CONTACT}#form` });
 
@@ -1108,3 +1109,23 @@ export const servicesIndex = {
   description:
     "Engineering to horticulture, pest control to laundry. Scope what you need today and add lines as your site grows.",
 };
+
+// Attach each service's FAQ as a content block.
+//
+// Done here rather than inline in every service object so the questions live
+// in one reviewable file, and so a service without FAQs simply renders no
+// section instead of carrying an empty one.
+//
+// It has to end up inside `blocks`, because that is the single array both the
+// page renderer and the FAQPage schema read — which is what guarantees the
+// structured data can only ever describe questions that are on the page.
+services.forEach((service) => {
+  const items = serviceFaqs[service.slug];
+  if (!items?.length) return;
+  service.blocks.push({
+    type: "faq",
+    eyebrow: "FAQ",
+    title: `${service.name} — common questions.`,
+    items,
+  });
+});

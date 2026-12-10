@@ -4,7 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>full-auth-app</title>
+
+    <!--
+      TEMPLATE HEAD.
+
+      Every route gets its own <title> and meta tags written into its own HTML
+      file at build time (see src/prerender.jsx), and <SEO /> keeps them in
+      step during client-side navigation.
+
+      ONLY <title> BELONGS HERE. The prerenderer REPLACES the title's text in
+      place, but APPENDS everything else — so anything else left in this
+      template survives alongside the page's own copy, on all 47 pages.
+
+      That applies to JSON-LD especially. A BreadcrumbList added here lands on
+      every page, including the 30 that already carry a real trail, leaving two
+      BreadcrumbList nodes per page for a crawler to choose between. Structured
+      data belongs in src/config/seo-data.js, which emits it per page — the
+      top-level nav breadcrumb is already generated there, homepage only.
+    -->
+    <title>DTSS — Integrated Facility Management across India</title>
   </head>
   <body>
     <div id="root"></div>

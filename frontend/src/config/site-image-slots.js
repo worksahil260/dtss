@@ -5,7 +5,8 @@
 // with an empty database and nothing breaks if a row is deleted.
 //
 // "images/..." values are real DTSS photography bundled in public/images.
-// "https://dtss.in/..." values are slots still awaiting final artwork.
+// "https://www.dtss.in/..." values are slots still awaiting final artwork.
+// (www, not the bare domain — the bare domain 302s for every path.)
 //
 // Generated from the config files — regenerate when a new hardcoded image is
 // introduced, then run the sync from the admin panel.
@@ -26,7 +27,7 @@ export const siteImageSlots = [
     "imageKey": "industry.manufacturing.clientsLogo",
     "label": "Manufacturing — client logos",
     "groupName": "Industries",
-    "defaultUrl": "https://dtss.in/img/our-clients/manufacture_logo_slide.png"
+    "defaultUrl": "https://www.dtss.in/img/our-clients/manufacture_logo_slide.png"
   },
   {
     "imageKey": "industry.manufacturing.solution.production-support",
@@ -86,7 +87,7 @@ export const siteImageSlots = [
     "imageKey": "industry.pharmaceutical.clientsLogo",
     "label": "Pharmaceutical — client logos",
     "groupName": "Industries",
-    "defaultUrl": "https://dtss.in/img/our-clients/pharma_logo_slide.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-clients/pharma_logo_slide.jpg"
   },
   {
     "imageKey": "industry.pharmaceutical.solution.mechanised-cleaning-hygiene",
@@ -116,7 +117,7 @@ export const siteImageSlots = [
     "imageKey": "industry.pharmaceutical.solution.m-e-solutions",
     "label": "Pharmaceutical — M&E Solutions",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/engineering-services.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-solutions/engineering-services.jpg"
   },
   {
     "imageKey": "industry.pharmaceutical.solution.integrated-facility-management-services",
@@ -146,7 +147,7 @@ export const siteImageSlots = [
     "imageKey": "industry.healthcare.clientsLogo",
     "label": "Healthcare — client logos",
     "groupName": "Industries",
-    "defaultUrl": "https://dtss.in/img/our-clients/health_logo_slide.png"
+    "defaultUrl": "https://www.dtss.in/img/our-clients/health_logo_slide.png"
   },
   {
     "imageKey": "industry.healthcare.solution.patient-care-infection-control",
@@ -170,7 +171,7 @@ export const siteImageSlots = [
     "imageKey": "industry.healthcare.solution.mechanised-cleaning-hygiene",
     "label": "Healthcare — Mechanised Cleaning & Hygiene",
     "groupName": "Industries · solutions",
-    "defaultUrl": "https://dtss.in/img/our-solutions/mechanised.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-solutions/mechanised.jpg"
   },
   {
     "imageKey": "industry.healthcare.solution.engineering-services",
@@ -212,7 +213,7 @@ export const siteImageSlots = [
     "imageKey": "industry.commercial-spaces.clientsLogo",
     "label": "Commercial Spaces — client logos",
     "groupName": "Industries",
-    "defaultUrl": "https://dtss.in/img/our-clients/comm_logo_slide.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-clients/comm_logo_slide.jpg"
   },
   {
     "imageKey": "industry.commercial-spaces.solution.cleaning-solutions",
@@ -266,7 +267,7 @@ export const siteImageSlots = [
     "imageKey": "industry.data-centres.clientsLogo",
     "label": "Data Centres — client logos",
     "groupName": "Industries",
-    "defaultUrl": "https://dtss.in/img/our-clients/data_logo_slide.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-clients/data_logo_slide.jpg"
   },
   {
     "imageKey": "industry.data-centres.solution.asset-operations-maintenance",
@@ -314,7 +315,7 @@ export const siteImageSlots = [
     "imageKey": "industry.residential.clientsLogo",
     "label": "Residential Spaces — client logos",
     "groupName": "Industries",
-    "defaultUrl": "https://dtss.in/img/our-clients/residential_logo_slide.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-clients/residential_logo_slide.jpg"
   },
   {
     "imageKey": "industry.residential.solution.gardening-grounds-maintenance",
@@ -362,7 +363,7 @@ export const siteImageSlots = [
     "imageKey": "industry.education.clientsLogo",
     "label": "Education — client logos",
     "groupName": "Industries",
-    "defaultUrl": "https://dtss.in/img/our-clients/edu_logo_slide.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-clients/edu_logo_slide.jpg"
   },
   {
     "imageKey": "industry.education.solution.airborne-infection-prevention-control",
@@ -416,7 +417,7 @@ export const siteImageSlots = [
     "imageKey": "service.engineering-services.icon",
     "label": "Engineering Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/engineering-services.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/engineering-services.png"
   },
   {
     "imageKey": "service.soft-services.banner",
@@ -428,7 +429,7 @@ export const siteImageSlots = [
     "imageKey": "service.soft-services.icon",
     "label": "Soft Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/soft-services.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/soft-services.png"
   },
   {
     "imageKey": "service.business-support-services.banner",
@@ -440,7 +441,7 @@ export const siteImageSlots = [
     "imageKey": "service.business-support-services.icon",
     "label": "Business Support Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/business-support.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/business-support.png"
   },
   {
     "imageKey": "service.production-support-services.banner",
@@ -452,7 +453,7 @@ export const siteImageSlots = [
     "imageKey": "service.production-support-services.icon",
     "label": "Production Support Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/production-services.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/production-services.png"
   },
   {
     "imageKey": "service.horticulture-services.banner",
@@ -464,7 +465,7 @@ export const siteImageSlots = [
     "imageKey": "service.horticulture-services.icon",
     "label": "Horticulture Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/horticultre-services.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/horticultre-services.png"
   },
   {
     "imageKey": "service.pest-control-services.banner",
@@ -476,7 +477,7 @@ export const siteImageSlots = [
     "imageKey": "service.pest-control-services.icon",
     "label": "Pest Control Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/pest-control.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/pest-control.png"
   },
   {
     "imageKey": "service.hospitality-services.banner",
@@ -488,7 +489,7 @@ export const siteImageSlots = [
     "imageKey": "service.hospitality-services.icon",
     "label": "Hospitality Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/hospitality-service.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/hospitality-service.png"
   },
   {
     "imageKey": "service.pharma-solutions.banner",
@@ -500,7 +501,7 @@ export const siteImageSlots = [
     "imageKey": "service.pharma-solutions.icon",
     "label": "Pharma Solutions — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/pharmaceutical-services.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/pharmaceutical-services.png"
   },
   {
     "imageKey": "service.floor-care-services.banner",
@@ -512,7 +513,7 @@ export const siteImageSlots = [
     "imageKey": "service.floor-care-services.icon",
     "label": "Floor Care Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/floor-care-services.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/floor-care-services.png"
   },
   {
     "imageKey": "service.laundry-management.banner",
@@ -524,7 +525,7 @@ export const siteImageSlots = [
     "imageKey": "service.laundry-management.icon",
     "label": "Laundry Management — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/laundry-management.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/laundry-management.png"
   },
   {
     "imageKey": "service.payroll-services.banner",
@@ -536,7 +537,7 @@ export const siteImageSlots = [
     "imageKey": "service.payroll-services.icon",
     "label": "Payroll Services — icon",
     "groupName": "Services",
-    "defaultUrl": "https://dtss.in/img/our-services/payroll-services.png"
+    "defaultUrl": "https://www.dtss.in/img/our-services/payroll-services.png"
   },
   {
     "imageKey": "ifm.esg.banner",
@@ -584,7 +585,7 @@ export const siteImageSlots = [
     "imageKey": "ifm.cost-optimisation.icon",
     "label": "Cost Optimisation — icon",
     "groupName": "IFM 2.0",
-    "defaultUrl": "https://dtss.in/img/cost-plus-model.png"
+    "defaultUrl": "https://www.dtss.in/img/cost-plus-model.png"
   },
   {
     "imageKey": "ifm.compliance.banner",
@@ -596,7 +597,7 @@ export const siteImageSlots = [
     "imageKey": "home.hero",
     "label": "Homepage hero",
     "groupName": "Homepage",
-    "defaultUrl": "https://dtss.in/img/our-solutions/manufacturing.jpg"
+    "defaultUrl": "https://www.dtss.in/img/our-solutions/manufacturing.jpg"
   },
   {
     "imageKey": "home.about",
@@ -620,7 +621,7 @@ export const siteImageSlots = [
     "imageKey": "home.faq",
     "label": "Homepage — FAQ image",
     "groupName": "Homepage",
-    "defaultUrl": "https://dtss.in/img/gallery/2025/01.jpg"
+    "defaultUrl": "https://www.dtss.in/img/gallery/2025/01.jpg"
   },
   {
     "imageKey": "home.group",

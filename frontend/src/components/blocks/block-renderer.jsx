@@ -2,6 +2,7 @@ import CardsBlock from "./cards-block";
 import CareBlock from "./care-block";
 import DocumentsBlock from "./documents-block";
 import DownloadBlock from "./download-block";
+import FaqBlock from "./faq-block";
 import FeatureRowsBlock from "./feature-rows-block";
 import FeaturesBlock from "./features-block";
 import IntroBlock from "./intro-block";
@@ -22,6 +23,7 @@ const blockComponents = {
   care: CareBlock,
   documents: DocumentsBlock,
   download: DownloadBlock,
+  faq: FaqBlock,
 };
 
 // renders an ordered list of content blocks described in config data
