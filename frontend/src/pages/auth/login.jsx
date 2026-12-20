@@ -8,6 +8,7 @@ import Logo from "@/components/layout/logo";
 import { Spinner } from "@/admin/components/ui";
 import frontend_paths from "@/config/frontend-route-paths";
 import { LoginUser } from "@/store/auth";
+import { trackLogin } from "@/utils/gtm";
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -30,6 +31,13 @@ const Login = () => {
 
     try {
       await dispatch(LoginUser(form)).unwrap();
+
+      // After unwrap(), never before: a rejected login throws above this line,
+      // so a failed attempt can never be counted as a sign-in. No part of
+      // `form` is passed — the event records that a login happened and how,
+      // not who or with what.
+      trackLogin("password");
+
       toast.success("Signed in");
 
       // AuthGuard records where the user was headed before being bounced here,

@@ -3,6 +3,7 @@ import { industries } from "@/config/industries-data";
 import { ifmPages } from "@/config/ifm-data";
 import { blogs, caseStudies } from "@/config/resources-data";
 import { faqSection } from "@/config/home-data";
+import { siteInfo } from "@/config/site-data";
 import frontend_paths, {
   servicePath,
   industryPath,
@@ -654,6 +655,15 @@ const organisationSchema = () => ({
   logo: absoluteAssetUrl(siteConfig.defaultImage),
   parentOrganization: { "@type": "Organization", name: "SIS Group" },
   areaServed: areaServed(),
+
+  // sameAs is how a search engine confirms that these profiles and this
+  // website are the same organisation. It is what populates the social links
+  // in a Knowledge Panel, and it stops a competitor's or an impostor's page
+  // being associated with the brand.
+  //
+  // Read from siteInfo.social — the same array the footer renders — so adding
+  // a network in one place updates the icons and the structured data together.
+  sameAs: siteInfo.social.map((item) => item.href),
 });
 
 // What each index page lists. Read straight off the same config the pages

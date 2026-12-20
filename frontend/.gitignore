@@ -27,6 +27,7 @@ lerna-debug.log*
 # tracked on purpose
 !.env.staging
 !.env.production
+!.env.development
 
 # editor / os
 .vscode/*

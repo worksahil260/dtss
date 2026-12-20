@@ -8,6 +8,7 @@ import { LogoutUser, sessionExpired } from "@/store/auth";
 import { LoadingBlock } from "@/admin/components/ui";
 import Sidebar from "./sidebar";
 import SEO from "@/components/SEO";
+import { trackLogout } from "@/utils/gtm";
 
 const AdminLayout = () => {
   const dispatch = useDispatch();
@@ -31,6 +32,7 @@ const AdminLayout = () => {
 
   const handleLogout = async () => {
     await dispatch(LogoutUser());
+    trackLogout();
     toast.success("Signed out");
     navigate(frontend_paths.LOGIN, { replace: true });
   };

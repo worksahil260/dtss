@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import SocialIcon from "@/components/common/social-icon";
 import Container from "@/components/common/container";
 import SmartLink from "@/components/common/smart-link";
 import { footerColumns, footerLegalLinks, siteInfo } from "@/config/site-data";
@@ -36,11 +37,21 @@ const Footer = () => {
               </a>
             </li>
           </ul>
-          <ul className="flex flex-wrap gap-4 text-xs font-semibold tracking-wide text-white/60 uppercase">
+          <ul className="flex flex-wrap gap-3">
             {siteInfo.social.map((item) => (
               <li key={item.label}>
-                <a href={item.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-brand">
-                  {item.label}
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  // The icon is aria-hidden, so the accessible name has to live
+                  // here — otherwise a screen reader announces four unlabelled
+                  // links in a row.
+                  aria-label={`DTSS on ${item.label}`}
+                  title={item.label}
+                  className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-brand hover:bg-brand hover:text-ink"
+                >
+                  <SocialIcon label={item.label} />
                 </a>
               </li>
             ))}

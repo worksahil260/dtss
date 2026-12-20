@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+import path from "node:path";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+await p.goto(pathToFileURL(path.resolve(".pdfbuild/deck.html")).href, { waitUntil: "networkidle" });
+await p.evaluate(() => document.fonts.ready);
+await p.locator("#faqs").screenshot({ path: ".pdfbuild/faqs.png" });
+await p.locator("#measurement").screenshot({ path: ".pdfbuild/measurement.png" });
+await b.close();

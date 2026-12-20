@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from "path";
 import { vitePrerenderPlugin } from 'vite-prerender-plugin';
 import { seoFilesPlugin } from './plugins/seo-files-plugin.js';
+import { gtmPlugin } from './plugins/gtm-plugin.js';
 
 // VITE_SITE_URL IS THE ONE SWITCH.
 //
@@ -56,6 +57,9 @@ export default defineConfig(({ mode }) => {
     }),
     // robots.txt + sitemap.xml, both written from seo-data.js at build time.
     seoFilesPlugin({ siteUrl, indexable }),
+    // GTM head script + body noscript. Injects nothing when VITE_GTM_ID is
+    // empty, which is the state until a container is issued.
+    gtmPlugin({ containerId: env.VITE_GTM_ID }),
   ],
   resolve: {
     alias: {
