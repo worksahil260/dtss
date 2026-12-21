@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Check, UploadCloud } from "lucide-react";
+import { AlertCircle, Check, UploadCloud } from "lucide-react";
 import CtaBand from "@/components/common/cta-band";
 import CtaButton from "@/components/common/cta-button";
 import PageHero from "@/components/common/page-hero";
@@ -11,19 +11,78 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { resumePage } from "@/config/careers-data";
 import frontend_paths from "@/config/frontend-route-paths";
+import { createApplication } from "@/services";
+import getErrorMessage from "@/utils/get-error-message";
+import { trackGenerateLead } from "@/utils/gtm";
 
 const fieldClassName = "h-11 rounded-md border-ink/15 bg-white";
 
-// static resume form — local state only, no api yet
+// Matches MAX_UPLOAD_BYTES on the API and the "max 5 MB" already printed on
+// the drop zone. Checked here as well so a 40 MB file is refused instantly
+// instead of after a long upload that ends in a 400.
+const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+
+// This form stays uncontrolled, unlike ContactForm: it carries a file input,
+// whose value cannot be driven from state, and mixing a controlled text half
+// with an uncontrolled file half is more code than reading the whole thing from
+// the DOM on submit.
 const ResumeUploadPage = () => {
   const [searchParams] = useSearchParams();
   const presetRole = searchParams.get("role") || "";
   const [fileName, setFileName] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setIsSubmitted(true);
+    if (isSubmitting) return;
+
+    const form = event.currentTarget;
+    const entered = new FormData(form);
+    const file = entered.get("resume");
+
+    // `required` on the input already covers the empty case in every browser
+    // that runs this, but FormData hands back a zero-byte File rather than
+    // null when it is empty — which multer would accept as a real upload.
+    if (!file || file.size === 0) {
+      setErrorMessage("Please attach your resume.");
+      return;
+    }
+    if (file.size > MAX_RESUME_BYTES) {
+      setErrorMessage("That file is larger than 5 MB. Please attach a smaller PDF or Word file.");
+      return;
+    }
+
+    // Built field by field rather than posting `entered` directly, because two
+    // of the inputs are named for the visitor and the API names them for the
+    // record: city -> location, message -> coverNote. Posting the form as-is
+    // would not fail — the API strips unknown keys — it would silently drop
+    // the preferred city and the covering note.
+    const payload = new FormData();
+    payload.append("name", entered.get("name") || "");
+    payload.append("email", entered.get("email") || "");
+    payload.append("phone", entered.get("phone") || "");
+    payload.append("position", entered.get("position") || "");
+    payload.append("location", entered.get("city") || "");
+    payload.append("coverNote", entered.get("message") || "");
+    payload.append("resume", file);
+
+    setErrorMessage("");
+    setIsSubmitting(true);
+
+    try {
+      await createApplication(payload);
+      setIsSubmitted(true);
+      // Only once the API has stored the application and the CV — see utils/gtm.js.
+      trackGenerateLead("resume_application");
+    } catch (error) {
+      setErrorMessage(
+        getErrorMessage(error, "We could not submit your application. Please try again.")
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -70,22 +129,22 @@ const ResumeUploadPage = () => {
                 <p className="text-sm text-ink/70">Our talent team will get back to you within five working days.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
+              <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="grid gap-5 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="name">Full name</Label>
-                  <Input id="name" name="name" placeholder="Your name" required className={fieldClassName} />
+                  <Input id="name" name="name" placeholder="Your name" required disabled={isSubmitting} className={fieldClassName} />
                 </div>
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" name="email" type="email" placeholder="name@email.com" required className={fieldClassName} />
+                  <Input id="email" name="email" type="email" placeholder="name@email.com" required disabled={isSubmitting} className={fieldClassName} />
                 </div>
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" name="phone" type="tel" placeholder="+91" required className={fieldClassName} />
+                  <Input id="phone" name="phone" type="tel" placeholder="+91" required disabled={isSubmitting} className={fieldClassName} />
                 </div>
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="city">Preferred city</Label>
-                  <Input id="city" name="city" placeholder="City" required className={fieldClassName} />
+                  <Input id="city" name="city" placeholder="City" required disabled={isSubmitting} className={fieldClassName} />
                 </div>
                 <div className="flex flex-col gap-2 sm:col-span-2">
                   <Label htmlFor="position">Position you are applying for</Label>
@@ -94,6 +153,7 @@ const ResumeUploadPage = () => {
                     name="position"
                     defaultValue={presetRole}
                     required
+                    disabled={isSubmitting}
                     className={`${fieldClassName} w-full border px-2.5 text-sm outline-none focus-visible:border-ring`}
                   >
                     <option value="" disabled>
@@ -121,6 +181,7 @@ const ResumeUploadPage = () => {
                       type="file"
                       accept=".pdf,.doc,.docx"
                       required
+                      disabled={isSubmitting}
                       className="sr-only"
                       onChange={(event) => setFileName(event.target.files?.[0]?.name || "")}
                     />
@@ -128,10 +189,27 @@ const ResumeUploadPage = () => {
                 </div>
                 <div className="flex flex-col gap-2 sm:col-span-2">
                   <Label htmlFor="message">Anything else</Label>
-                  <Textarea id="message" name="message" placeholder="Current role, notice period, expected location…" className="min-h-24 rounded-md border-ink/15 bg-white" />
+                  <Textarea id="message" name="message" placeholder="Current role, notice period, expected location…" disabled={isSubmitting} className="min-h-24 rounded-md border-ink/15 bg-white" />
                 </div>
+                {errorMessage && (
+                  <p
+                    role="alert"
+                    className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700 sm:col-span-2"
+                  >
+                    <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    {errorMessage}
+                  </p>
+                )}
                 <div className="sm:col-span-2">
-                  <CtaButton type="submit" label="Submit application" className="w-full sm:w-auto" />
+                  <CtaButton
+                    type="submit"
+                    label={isSubmitting ? "Submitting…" : "Submit application"}
+                    className="w-full sm:w-auto"
+                    disabled={isSubmitting}
+                    // cta_click is keyed off the label; tracking the pending
+                    // label would split one button across two names.
+                    track={!isSubmitting}
+                  />
                 </div>
               </form>
             )}

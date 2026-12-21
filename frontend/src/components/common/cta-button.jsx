@@ -38,6 +38,9 @@ const CtaButton = ({
   };
   const classes = cn(
     "group/cta inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-6 text-sm font-semibold transition-all hover:-translate-y-0.5",
+    // Submitting state for the form buttons. The lift has to be cancelled too,
+    // or a disabled button still rises under the cursor as if it were live.
+    "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
     variantStyles[variant],
     className
   );

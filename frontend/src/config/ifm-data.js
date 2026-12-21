@@ -125,6 +125,16 @@ export const ifmPages = [
         description:
           "Explore our ESG initiatives, sustainability priorities and progress towards responsible business operations.",
         ctaLabel: "Download ESG report",
+        // Must be one of the keys in AVAILABLE_REPORTS on the API
+        // (backend/src/services/report-download-service.js) — anything else is
+        // rejected with "Unknown report requested".
+        //
+        // The API records one report per lead, but this form gates both files
+        // below and the visitor only chooses after submitting. The lead is
+        // therefore attributed to the current report, which is the one the CTA
+        // names; a visitor who then takes the FY 2023-24 file instead is
+        // recorded against FY 2024-25.
+        reportKey: "esg-report-fy-2024-25",
         files: [
           { label: "ESG Report FY 2024-25", href: dtssImage("data/ESG_Report_FY_2024-25.zip") },
           { label: "ESG Report FY 2023-24", href: dtssImage("data/ESG_Report_FY_2023-24.zip") },

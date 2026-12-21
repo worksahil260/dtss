@@ -3,6 +3,8 @@ import { Check, Download } from "lucide-react";
 import ContactForm from "@/components/home/contact-form";
 import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
+import { createReportDownload } from "@/services";
+import { trackGenerateLead } from "@/utils/gtm";
 
 const downloadFields = [
   { name: "name", label: "Name", placeholder: "Your name", type: "text", componentType: "input" },
@@ -10,9 +12,41 @@ const downloadFields = [
   { name: "email", label: "Work email", placeholder: "name@company.com", type: "email", componentType: "input" },
 ];
 
-// gated download: short form, then the file links appear (static — no api call yet)
-const DownloadBlock = ({ eyebrow, title, description, files = [], ctaLabel = "Get the report" }) => {
+// Gated download: the details are recorded, then the file links appear.
+//
+// `reportKey` must match a key in AVAILABLE_REPORTS on the API, which is an
+// allow-list — a typo comes back as "Unknown report requested" rather than a
+// lead filed against a report that does not exist.
+const DownloadBlock = ({
+  eyebrow,
+  title,
+  description,
+  files = [],
+  ctaLabel = "Get the report",
+  reportKey,
+}) => {
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // No fallback key. createReportDownloadSchema requires one, so a block added
+  // without it would fail on submit with a message aimed at the visitor — this
+  // puts the same mistake in front of the developer who made it instead.
+  if (import.meta.env.DEV && !reportKey) {
+    console.warn(`[download-block] "${title}" has no reportKey — submissions will be rejected`);
+  }
+
+  // THE FIELD NAMES DIFFER FROM THE FORM'S. The API calls these contactNumber
+  // and workEmail, the form calls them phone and email, and the mapping lives
+  // here rather than in downloadFields so the labels can stay plain English.
+  const handleSubmit = async ({ name, phone, email }) => {
+    await createReportDownload({
+      name,
+      contactNumber: phone,
+      workEmail: email,
+      reportKey,
+    });
+    setIsSubmitted(true);
+    trackGenerateLead("report_download");
+  };
 
   return (
     <Section dark id="download">
@@ -47,7 +81,7 @@ const DownloadBlock = ({ eyebrow, title, description, files = [], ctaLabel = "Ge
           ) : (
             <>
               <h3 className="mb-6 text-lg font-semibold">Fill in your details to download</h3>
-              <ContactForm fields={downloadFields} submitLabel={ctaLabel} onSubmit={() => setIsSubmitted(true)} />
+              <ContactForm fields={downloadFields} submitLabel={ctaLabel} onSubmit={handleSubmit} />
             </>
           )}
         </Reveal>

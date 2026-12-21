@@ -155,19 +155,29 @@ export const trackFileDownload = (fileName, fileExtension, linkUrl) =>
     link_url: linkUrl,
   });
 
-// NOT IMPLEMENTED YET, ON PURPOSE: generate_lead.
-//
-// The contact, resume and report-download forms currently only set local state
-// — there is no API call behind them, so there is no success to report. Firing
-// a conversion here would put enquiries into GA4 that were never sent or
-// stored anywhere, and any ad spend optimised against that number would be
-// optimised against nothing.
-//
-// When those forms are wired to the Phase 2 API, add:
-//
-//   export const trackGenerateLead = (formName) =>
-//     pushEvent("generate_lead", { form_name: formName });
-//
-// and call it in the success branch only — never on submit.
+/**
+ * GA4's conventional event for a completed lead form.
+ *
+ * FIRED IN THE SUCCESS BRANCH ONLY — after the API has accepted and stored the
+ * submission, never on submit. A conversion recorded for a request that failed
+ * is worse than no conversion at all: ad spend optimised against it is being
+ * optimised against enquiries that were never received.
+ *
+ * No field values are passed. The scrub in pushEvent() would strip the name,
+ * email and phone anyway, and GA4 has no business holding them — `form_name`
+ * is enough to tell the three forms apart in reports.
+ *
+ * @param {string} formName  which form: contact_enquiry | report_download |
+ *                           resume_application
+ */
+export const trackGenerateLead = (formName) =>
+  pushEvent("generate_lead", { form_name: formName });
 
-export default { pushEvent, pushPageView, trackLogin, trackLogout, trackCtaClick };
+export default {
+  pushEvent,
+  pushPageView,
+  trackLogin,
+  trackLogout,
+  trackCtaClick,
+  trackGenerateLead,
+};

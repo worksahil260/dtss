@@ -1,8 +1,10 @@
 # Google Tag Manager integration
 
-Status: **installed and inert.** Everything below is wired and tested, but
-`VITE_GTM_ID` is empty, so no GTM markup is injected and nothing is sent to
-Google. Add the container ID, rebuild, and it starts working.
+Status: **live in staging and production builds.** `VITE_GTM_ID` is
+`GTM-PN2M6XP7` in `.env.staging` and `.env.production`, and empty in
+`.env.development` — so `npm run dev` injects no GTM markup and sends nothing
+to Google. The container itself still needs its GA4 tag and triggers built
+inside GTM before anything reaches Analytics; see §5 and §9.
 
 ---
 
@@ -91,6 +93,7 @@ All names are GA4 conventions (`lower_snake_case`).
 | `logout` | After the logout thunk resolves | — |
 | `cta_click` | Any `CtaButton` click, plus the sticky audit tab | `cta_label`, `cta_location`, `cta_destination` |
 | `cta_click` | WhatsApp floating button | `cta_label: "WhatsApp chat"`, `cta_location`, `cta_destination: "whatsapp"` |
+| `generate_lead` | **After** the API stores a contact enquiry, report-download or resume application | `form_name` |
 | `file_download` | Helper ready; wire when gated downloads go live | `file_name`, `file_extension`, `link_url` |
 
 ### Why WhatsApp is a `cta_click` and not an outbound `click`
@@ -104,25 +107,29 @@ in the same report rather than in a separate outbound-links list.
 where Enhanced Measurement is switched off. Check **GA4 → Admin → Data streams
 → Enhanced measurement** before calling it.
 
-### Deliberately NOT tracked yet: `generate_lead`
+### `generate_lead` — live, success branch only
 
-The contact form, resume upload and ESG report download currently only set
-local component state — there is no API call behind any of them:
+The three public forms now post to the Phase 2 API, so the conversion is real:
 
-```js
-onSubmit={() => setIsSubmitted(true)}   // "static contact form — no api"
-```
+| `form_name` | Form | Endpoint |
+|---|---|---|
+| `contact_enquiry` | Contact section (`/` and `/contact`) | `POST /enquiries` |
+| `report_download` | Gated ESG report (`/ifm/esg`) | `POST /report-downloads` |
+| `resume_application` | Resume upload (`/careers/apply`) | `POST /applications` |
 
-Firing a conversion here would record enquiries in GA4 that were never sent or
-stored anywhere. Any ad spend optimised against that number would be optimised
-against nothing.
+**It fires only after the API has accepted and stored the submission** — never
+on click, never on a validation failure, never when the API is unreachable.
+Verified all three ways: a server rejection and a transport failure both leave
+`cta_click` as the only new event in the dataLayer.
 
-When those forms are wired to the Phase 2 API, add the helper in `src/utils/gtm.js`
-(the stub and instructions are in the file) and call it **in the success branch
-only**. One place, one line each.
+No field values are sent. `form_name` is the whole payload; the scrub below
+would strip the name, email and phone in any case.
 
-Registration is also untracked: `src/pages/auth/register.jsx` is a placeholder
-that renders `<div>Register</div>`. There is no registration to track.
+> `cta_click` also fires on every submit, from `CtaButton`. That is intended —
+> it measures the button, `generate_lead` measures the outcome, and the gap
+> between the two counts is the form's failure rate. The pending label
+> ("Sending…") is excluded via `track={false}` so one button cannot appear
+> under two names.
 
 ### What is never sent
 
@@ -165,8 +172,8 @@ GTM, so it can be changed without a deploy.
    - Trigger: "CE - page_view"
 
 5. Repeat step 3–4 for each custom event: `login`, `logout`, `cta_click`,
-   `file_download`. Create a Data Layer Variable for each parameter you want in
-   reports.
+   `generate_lead`, `file_download`. Create a Data Layer Variable for each
+   parameter you want in reports — `form_name` for `generate_lead`.
 
    Note there is no `click` trigger to create — outbound clicks are left to
    GA4's Enhanced Measurement, see §4.
@@ -252,5 +259,5 @@ banner would default every signal to denied and silently stop all analytics.
 | Build the GA4 tag with `send_page_view: false` | GTM — §5 |
 | Create triggers + event tags | GTM — §5 |
 | Register custom dimensions | GA4 Admin |
-| Mark conversions (once `generate_lead` exists) | GA4 Admin |
+| Mark `generate_lead` as a key event (conversion) | GA4 Admin |
 | Decide on consent | §8 |
