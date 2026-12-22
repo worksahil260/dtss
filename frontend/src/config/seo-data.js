@@ -2,6 +2,7 @@ import { services } from "@/config/services-data";
 import { industries } from "@/config/industries-data";
 import { ifmPages } from "@/config/ifm-data";
 import { blogs, caseStudies } from "@/config/resources-data";
+import { locations, locationsIndex } from "@/config/locations-data";
 import { faqSection } from "@/config/home-data";
 import { siteInfo } from "@/config/site-data";
 import frontend_paths, {
@@ -10,6 +11,7 @@ import frontend_paths, {
   ifmPath,
   blogPath,
   caseStudyPath,
+  locationPath,
 } from "@/config/frontend-route-paths";
 
 // ---------------------------------------------------------------------------
@@ -236,6 +238,21 @@ export const staticPages = {
     schema: "CollectionPage",
     breadcrumb: [{ name: "Blogs", path: frontend_paths.BLOGS }],
     collection: "blogs",
+  },
+
+  [frontend_paths.LOCATIONS]: {
+    title: "Locations — DTSS offices and service areas across India",
+    description:
+      "Facility management delivered by local teams from our own offices, with the same SOPs, training and reporting at every site.",
+    keywords: [
+      "DTSS locations",
+      "facility management company India",
+      "facility management offices",
+      "IFM service areas",
+    ],
+    schema: "CollectionPage",
+    breadcrumb: [{ name: "Locations", path: frontend_paths.LOCATIONS }],
+    collection: "locations",
   },
 
   [frontend_paths.GALLERY]: {
@@ -490,6 +507,34 @@ const derivedPages = () => {
     };
   });
 
+  // City landing pages. These carry LocalBusiness structured data built from
+  // the real office addresses — see buildJsonLd — which is what separates a
+  // local landing page from a doorway page in Google's eyes.
+  locations.forEach((city) => {
+    pages[locationPath(city.slug)] = {
+      // The headline already names the city, and siteConfig.titleSuffix
+      // appends "| DTSS" — adding the city again gave
+      // "…services in Mumbai | Mumbai | DTSS".
+      title: clamp(city.headline, 62),
+      description: clamp(city.intro),
+      keywords: [
+        `facility management ${city.name}`,
+        `housekeeping services ${city.name}`,
+        `facility management company in ${city.name}`,
+        `integrated facility management ${city.state}`,
+      ],
+      image: locationsIndex.banner,
+      schema: "LocalBusiness",
+      entityName: `${siteConfig.name} — ${city.name}`,
+      city: city.slug,
+      faq: city.faqs,
+      breadcrumb: [
+        { name: "Locations", path: frontend_paths.LOCATIONS },
+        { name: city.name, path: locationPath(city.slug) },
+      ],
+    };
+  });
+
   caseStudies.forEach((study) => {
     const label = study.client || study.sector || "DTSS";
     pages[caseStudyPath(study.slug)] = {
@@ -680,6 +725,8 @@ const collectionItems = (key) => {
       return blogs.map((x) => ({ name: x.title, path: blogPath(x.slug) }));
     case "caseStudies":
       return caseStudies.map((x) => ({ name: x.title, path: caseStudyPath(x.slug) }));
+    case "locations":
+      return locations.map((x) => ({ name: x.name, path: locationPath(x.slug) }));
     default:
       return [];
   }
@@ -798,6 +845,50 @@ const buildJsonLd = (page) => {
         name: siteConfig.name,
         url: SITE_URL,
       },
+    });
+  }
+
+  // LocalBusiness — one node per real office in the city.
+  //
+  // THIS IS WHAT MAKES A CITY PAGE LEGITIMATE. A set of pages that differ only
+  // by a swapped city name is a doorway page, and Google filters those out.
+  // A verifiable postal address that is genuinely in that city is the opposite
+  // signal, and it is the thing worth marking up.
+  //
+  // Addresses come from the same `offices` array the page renders, which comes
+  // from contact-data.js — so schema and visible content cannot disagree, and
+  // adding a branch to the branch list updates both.
+  //
+  // Each office gets its own node rather than one node per city: they are
+  // separate premises with separate addresses, and collapsing five Bengaluru
+  // offices into one would mean marking up an address that is not where the
+  // other four are. `parentOrganization` ties them back to the company.
+  if (page.schema === "LocalBusiness") {
+    const city = locations.find((entry) => entry.slug === page.city);
+
+    (city?.offices || []).forEach((office, index) => {
+      graph.push({
+        "@type": "LocalBusiness",
+        "@id": `${page.url}#office-${index + 1}`,
+        name: `${siteConfig.name} — ${office.name}`,
+        description: page.description,
+        url: page.url,
+        image: page.image,
+        address: {
+          "@type": "PostalAddress",
+          // The street line is kept whole rather than split into
+          // streetAddress/locality/postalCode: the source is one free-text
+          // field from the branch locator, and splitting it with a regex would
+          // produce confidently wrong structured data. A single correct
+          // streetAddress beats four guessed fields.
+          streetAddress: office.address,
+          addressLocality: office.city,
+          addressRegion: office.state,
+          addressCountry: "IN",
+        },
+        parentOrganization: { "@id": `${SITE_URL}#organization` },
+        areaServed: { "@type": "City", name: city.name },
+      });
     });
   }
 

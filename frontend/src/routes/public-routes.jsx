@@ -15,6 +15,8 @@ const CaseStudiesPage = lazy(() => import("../pages/case-studies"));
 const CaseStudyPage = lazy(() => import("../pages/case-study"));
 const BlogsPage = lazy(() => import("../pages/blogs"));
 const BlogPage = lazy(() => import("../pages/blog"));
+const LocationsPage = lazy(() => import("../pages/locations"));
+const LocationPage = lazy(() => import("../pages/location"));
 const GalleryPage = lazy(() => import("../pages/gallery"));
 const SamparkPage = lazy(() => import("../pages/sampark"));
 const CareersPage = lazy(() => import("../pages/careers"));
@@ -51,6 +53,9 @@ const publicRoutes = {
 
     { path: frontend_paths.CAREERS, element: <CareersPage /> },
     { path: frontend_paths.RESUME_UPLOAD, element: <ResumeUploadPage /> },
+
+    { path: frontend_paths.LOCATIONS, element: <LocationsPage /> },
+    { path: frontend_paths.LOCATION, element: <LocationPage /> },
 
     { path: frontend_paths.CONTACT, element: <ContactPage /> },
 

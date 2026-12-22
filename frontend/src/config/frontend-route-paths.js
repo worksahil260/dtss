@@ -32,6 +32,9 @@ const paths = {
   RESUME_UPLOAD: "/careers/apply",
 
   // contact
+  LOCATIONS: "/locations",
+  LOCATION: "/locations/:slug",
+
   CONTACT: "/contact",
 
   // legal
@@ -69,5 +72,6 @@ export const servicePath = (slug) => `${paths.SERVICES}/${slug}`;
 export const ifmPath = (slug) => `${paths.IFM}/${slug}`;
 export const caseStudyPath = (slug) => `${paths.CASE_STUDIES}/${slug}`;
 export const blogPath = (slug) => `${paths.BLOGS}/${slug}`;
+export const locationPath = (slug) => `${paths.LOCATIONS}/${slug}`;
 
 export default paths;

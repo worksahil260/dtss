@@ -1,4 +1,5 @@
-import frontend_paths, { ifmPath, industryPath, servicePath } from "./frontend-route-paths";
+import frontend_paths, { ifmPath, industryPath, locationPath, servicePath } from "./frontend-route-paths";
+import { locations } from "./locations-data";
 import { industries } from "./industries-data";
 import { services } from "./services-data";
 import { ifmPages } from "./ifm-data";
@@ -74,6 +75,18 @@ export const navLinks = [
       { label: "Gallery", href: frontend_paths.GALLERY, description: "Meets, conferences and celebrations." },
       { label: "Sampark", href: frontend_paths.SAMPARK, description: "Our quarterly newsletter." },
     ],
+  },
+  {
+    label: "Locations",
+    href: frontend_paths.LOCATIONS,
+    description: "Local teams, run from our own offices.",
+    // Generated from locations-data.js rather than listed by hand, so adding a
+    // city adds it to the menu — there is no second place to remember.
+    children: locations.map((city) => ({
+      label: city.name,
+      href: locationPath(city.slug),
+      description: `${city.offices.length} ${city.offices.length === 1 ? "office" : "offices"} in ${city.state}.`,
+    })),
   },
   {
     label: "Careers",
