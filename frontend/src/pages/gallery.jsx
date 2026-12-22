@@ -5,6 +5,9 @@ import PageHero from "@/components/common/page-hero";
 import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import { galleryPage, galleryYears } from "@/config/media-data";
+import usePublicContent from "@/hooks/use-public-content";
+import { toGalleryYear } from "@/lib/content-shape";
+import { galleryApi } from "@/services";
 import { cn } from "@/lib/utils";
 
 // full-screen image viewer with keyboard navigation
@@ -72,12 +75,31 @@ const Lightbox = ({ images, index, onClose, onStep }) => {
 };
 
 const GalleryPage = () => {
-  const [activeYear, setActiveYear] = useState(galleryYears[0].year);
+  // The list endpoint already nests each album's images, so the whole gallery
+  // arrives in one request rather than one per year.
+  const { data: years } = usePublicContent(
+    async () => {
+      const albums = (await galleryApi.publicList({ limit: 100 }))?.data;
+      if (!Array.isArray(albums)) return undefined;
+      // An album with no photos yet would render a year tab that opens onto
+      // an empty grid — worse than not offering the tab. It stays visible in
+      // the admin panel, so nothing is hidden from whoever is filling it.
+      return albums.map(toGalleryYear).filter((year) => year.images.length > 0);
+    },
+    galleryYears
+  );
+
+  const [activeYear, setActiveYear] = useState(galleryYears[0]?.year);
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const active = galleryYears.find((item) => item.year === activeYear);
+
+  // Falls back to the first year rather than tracking the selection in an
+  // effect: when the API's album list replaces the static one, the previously
+  // selected year may no longer exist, and `active` must never be undefined.
+  const active = years.find((item) => item.year === activeYear) || years[0];
+  const images = active?.images || [];
 
   const step = (direction) =>
-    setLightboxIndex((current) => (current + direction + active.images.length) % active.images.length);
+    setLightboxIndex((current) => (current + direction + images.length) % images.length);
 
   return (
     <>
@@ -93,7 +115,7 @@ const GalleryPage = () => {
       <Section className="bg-neutral-50">
         {/* year tabs */}
         <div className="mb-10 flex flex-wrap gap-2">
-          {galleryYears.map((year) => (
+          {years.map((year) => (
             <button
               key={year.year}
               type="button"
@@ -112,7 +134,7 @@ const GalleryPage = () => {
         </div>
 
         <div key={activeYear} className="columns-2 gap-4 md:columns-3 lg:columns-4">
-          {active.images.map((image, index) => (
+          {images.map((image, index) => (
             <Reveal key={image.src} delay={Math.min(index, 12) * 40} className="mb-4 break-inside-avoid">
               <button
                 type="button"
@@ -132,7 +154,7 @@ const GalleryPage = () => {
       </Section>
 
       {lightboxIndex !== null && (
-        <Lightbox images={active.images} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onStep={step} />
+        <Lightbox images={images} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onStep={step} />
       )}
 
       <CtaBand />

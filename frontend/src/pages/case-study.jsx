@@ -6,17 +6,50 @@ import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import SectionHeader from "@/components/common/section-header";
 import frontend_paths from "@/config/frontend-route-paths";
-import { caseStudies, getCaseStudy } from "@/config/resources-data";
+import { caseStudies as staticCaseStudies, getCaseStudy } from "@/config/resources-data";
+import usePublicContent from "@/hooks/use-public-content";
+import { toCaseStudy } from "@/lib/content-shape";
+import { caseStudiesApi } from "@/services";
 import { CaseStudyCard } from "./case-studies";
 
 const CaseStudyPage = () => {
   const { slug } = useParams();
-  const caseStudy = getCaseStudy(slug);
 
+  // The prerendered copy, when this study was in the static config at build
+  // time. One created in the admin panel since has none and arrives from the
+  // API alone.
+  const staticStudy = getCaseStudy(slug);
+
+  const { data, loading } = usePublicContent(
+    async () => {
+      const payload = await caseStudiesApi.publicDetail(slug);
+      return {
+        item: toCaseStudy(payload?.item ?? payload?.caseStudy) || null,
+        related: Array.isArray(payload?.related) ? payload.related.map(toCaseStudy) : null,
+      };
+    },
+    staticStudy ? { item: staticStudy, related: null } : undefined,
+    [slug]
+  );
+
+  const caseStudy = data?.item;
+
+  // Wait for the request before redirecting: a study that exists only in the
+  // database has no static fallback, and bouncing on the first render would
+  // make every newly published one unreachable.
+  if (!caseStudy && loading) return null;
   if (!caseStudy) return <Navigate to={frontend_paths.CASE_STUDIES} replace />;
 
-  const { title, sector, image, summary, keyDetails, scope, transformations } = caseStudy;
-  const others = caseStudies.filter((item) => item.slug !== slug).slice(0, 3);
+  const { title, sector, image, summary } = caseStudy;
+  // These three are JSON columns, so a record saved without them comes back
+  // null rather than as an empty array — and .map() on null throws.
+  const keyDetails = caseStudy.keyDetails || [];
+  const scope = caseStudy.scope || [];
+  const transformations = caseStudy.transformations || [];
+
+  const others = (
+    data?.related?.length > 0 ? data.related : staticCaseStudies.filter((item) => item.slug !== slug)
+  ).slice(0, 3);
 
   return (
     <>

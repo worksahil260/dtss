@@ -5,7 +5,10 @@ import PageHero from "@/components/common/page-hero";
 import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import { caseStudyPath } from "@/config/frontend-route-paths";
-import { caseStudies, caseStudiesIndex } from "@/config/resources-data";
+import { caseStudies as staticCaseStudies, caseStudiesIndex } from "@/config/resources-data";
+import usePublicContent from "@/hooks/use-public-content";
+import { toList, toCaseStudy } from "@/lib/content-shape";
+import { caseStudiesApi } from "@/services";
 
 // image card with gradient overlay — same treatment as the home case studies section
 export const CaseStudyCard = ({ caseStudy, delay = 0 }) => (
@@ -30,6 +33,13 @@ export const CaseStudyCard = ({ caseStudy, delay = 0 }) => (
 );
 
 const CaseStudiesPage = () => {
+  // Prerendered from the static copy, then refreshed from the API — same
+  // pattern as the blog index, see hooks/use-public-content.js.
+  const { data: studies } = usePublicContent(
+    async () => toList(await caseStudiesApi.publicList({ limit: 100 }), toCaseStudy),
+    staticCaseStudies
+  );
+
   return (
     <>
       <PageHero
@@ -42,7 +52,7 @@ const CaseStudiesPage = () => {
       />
       <Section className="bg-neutral-50">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((caseStudy, index) => (
+          {studies.map((caseStudy, index) => (
             <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} delay={index * 60} />
           ))}
         </div>

@@ -4,9 +4,21 @@ import PageHero from "@/components/common/page-hero";
 import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import SectionHeader from "@/components/common/section-header";
-import { samparkIssues, samparkPage } from "@/config/media-data";
+import { samparkIssues as staticIssues, samparkPage } from "@/config/media-data";
+import usePublicContent from "@/hooks/use-public-content";
+import { toList, toSamparkIssue } from "@/lib/content-shape";
+import { samparkApi } from "@/services";
 
 const SamparkPage = () => {
+  const { data: issues } = usePublicContent(
+    async () => toList(await samparkApi.publicList({ limit: 100 }), toSamparkIssue),
+    staticIssues
+  );
+
+  // The hero shows the newest issue's cover. Guarded because the API could
+  // return an empty list — a page with no issues should still render.
+  const latest = issues[0];
+
   return (
     <>
       <PageHero
@@ -14,14 +26,14 @@ const SamparkPage = () => {
         title={samparkPage.title}
         description={samparkPage.description}
         breadcrumbs={[{ label: "Media" }, { label: "Sampark" }]}
-        image={samparkIssues[0].cover}
+        image={latest?.cover}
         imageAlt="Latest Sampark issue"
       />
       <Section className="bg-neutral-50">
         <SectionHeader eyebrow="All issues" title="Read every edition." description="Click an issue to open the PDF." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {samparkIssues.map((issue, index) => (
-            <Reveal key={issue.title} delay={index * 60}>
+          {issues.map((issue, index) => (
+            <Reveal key={issue.slug || issue.title} delay={index * 60}>
               <a
                 href={issue.file}
                 target="_blank"

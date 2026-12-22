@@ -7,9 +7,21 @@ import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import SectionHeader from "@/components/common/section-header";
 import { careersPage, vacancies, whyDtss } from "@/config/careers-data";
+import usePublicContent from "@/hooks/use-public-content";
+import { toList, toVacancy } from "@/lib/content-shape";
+import { jobOpeningsApi } from "@/services";
 import frontend_paths from "@/config/frontend-route-paths";
 
 const CareersPage = () => {
+  // Only the role list comes from the API; the section's eyebrow, title and
+  // description are page copy and stay in careers-data.js. The API's own
+  // `published` scope drops roles past their closing date, which the static
+  // list cannot do.
+  const { data: roles } = usePublicContent(
+    async () => toList(await jobOpeningsApi.publicList({ limit: 100 }), toVacancy),
+    vacancies.items
+  );
+
   return (
     <>
       <PageHero
@@ -26,7 +38,7 @@ const CareersPage = () => {
       <Section id="vacancies" className="bg-neutral-50">
         <SectionHeader eyebrow={vacancies.eyebrow} title={vacancies.title} description={vacancies.description} />
         <div className="flex flex-col gap-4">
-          {vacancies.items.map((job, index) => (
+          {roles.map((job, index) => (
             <Reveal
               key={job.title}
               delay={index * 60}

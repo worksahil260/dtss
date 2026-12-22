@@ -12,7 +12,15 @@ class BlogPostRepo extends ContentRepository {
 
   // the tag filter chips on the blog index, built from tags actually in use
   async distinctTags() {
-    const rows = await BlogPost.findAll({
+    // UNSCOPED, NOT findAll(). The model's defaultScope orders by
+    // sort_order/published_at/created_at and that ordering is merged into
+    // every query — producing SELECT DISTINCT(tag) ... ORDER BY sort_order.
+    // MySQL 8 rejects ordering by a column outside a DISTINCT select list;
+    // MariaDB allows it, so this passed locally and 500'd on the server.
+    // Passing `order: []` does not help: Sequelize merges scope options
+    // instead of replacing them. unscoped() is what actually drops it, and
+    // `paranoid` is a model option so soft-deleted rows stay excluded.
+    const rows = await BlogPost.unscoped().findAll({
       where: this.publishedWhere(),
       attributes: [[BlogPost.sequelize.fn("DISTINCT", BlogPost.sequelize.col("tag")), "tag"]],
       raw: true,

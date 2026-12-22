@@ -8,6 +8,7 @@
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "db:init": "sequelize db:create",
+    "db:seed:content": "node scripts/seed-static-content.js",
     "db:migrate": "sequelize db:migrate",
     "db:rollback": "sequelize db:migrate:undo",
     "make:model": "sequelize model:generate --name",
