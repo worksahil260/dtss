@@ -420,37 +420,37 @@ export const siteImageSlots = [
     "defaultUrl": "https://www.dtss.in/img/our-services/engineering-services.png"
   },
   {
-    "imageKey": "service.soft-services.banner",
+    "imageKey": "service.housekeeping-soft-services.banner",
     "label": "Soft Services — banner",
     "groupName": "Services",
     "defaultUrl": "images/services/soft-services.jpg"
   },
   {
-    "imageKey": "service.soft-services.icon",
+    "imageKey": "service.housekeeping-soft-services.icon",
     "label": "Soft Services — icon",
     "groupName": "Services",
     "defaultUrl": "https://www.dtss.in/img/our-services/soft-services.png"
   },
   {
-    "imageKey": "service.business-support-services.banner",
+    "imageKey": "service.office-support-staffing-services.banner",
     "label": "Business Support Services — banner",
     "groupName": "Services",
     "defaultUrl": "images/services/business.jpg"
   },
   {
-    "imageKey": "service.business-support-services.icon",
+    "imageKey": "service.office-support-staffing-services.icon",
     "label": "Business Support Services — icon",
     "groupName": "Services",
     "defaultUrl": "https://www.dtss.in/img/our-services/business-support.png"
   },
   {
-    "imageKey": "service.production-support-services.banner",
+    "imageKey": "service.manufacturing-production-support.banner",
     "label": "Production Support Services — banner",
     "groupName": "Services",
     "defaultUrl": "images/services/production-support-services.jpg"
   },
   {
-    "imageKey": "service.production-support-services.icon",
+    "imageKey": "service.manufacturing-production-support.icon",
     "label": "Production Support Services — icon",
     "groupName": "Services",
     "defaultUrl": "https://www.dtss.in/img/our-services/production-services.png"
@@ -492,13 +492,13 @@ export const siteImageSlots = [
     "defaultUrl": "https://www.dtss.in/img/our-services/hospitality-service.png"
   },
   {
-    "imageKey": "service.pharma-solutions.banner",
+    "imageKey": "service.pharmaceutical-facility-services.banner",
     "label": "Pharma Solutions — banner",
     "groupName": "Services",
     "defaultUrl": "images/services/pharma.jpg"
   },
   {
-    "imageKey": "service.pharma-solutions.icon",
+    "imageKey": "service.pharmaceutical-facility-services.icon",
     "label": "Pharma Solutions — icon",
     "groupName": "Services",
     "defaultUrl": "https://www.dtss.in/img/our-services/pharmaceutical-services.png"

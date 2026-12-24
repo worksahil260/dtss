@@ -382,7 +382,39 @@ export const overrides = {
       "workforce administration",
     ],
   },
-  [servicePath("soft-services")]: {
+  // Titles for the three services whose slug was broadened for search.
+  // A URL promising "staffing" on a page titled only "Business Support
+  // Services" is a mismatch a searcher notices in the result — the slug, the
+  // title and the H1 should all describe the same thing.
+  [servicePath("office-support-staffing-services")]: {
+    title: "Office support & staffing services for workplaces",
+    keywords: [
+      "office support services",
+      "temp staffing",
+      "front desk and reception services",
+      "concierge services",
+      "helpdesk management",
+    ],
+  },
+  [servicePath("manufacturing-production-support")]: {
+    title: "Production support services for manufacturing plants",
+    keywords: [
+      "production support services",
+      "manufacturing support staff",
+      "packaging manpower",
+      "production floor management",
+    ],
+  },
+  [servicePath("pharmaceutical-facility-services")]: {
+    title: "Pharmaceutical facility services — GMP-compliant support",
+    keywords: [
+      "pharmaceutical facility management",
+      "cleanroom services",
+      "GMP compliance",
+      "pharma housekeeping",
+    ],
+  },
+  [servicePath("housekeeping-soft-services")]: {
     title: "Soft services — housekeeping and facility hygiene",
     keywords: [
       "soft services",
@@ -527,7 +559,6 @@ const derivedPages = () => {
       schema: "LocalBusiness",
       entityName: `${siteConfig.name} — ${city.name}`,
       city: city.slug,
-      faq: city.faqs,
       breadcrumb: [
         { name: "Locations", path: frontend_paths.LOCATIONS },
         { name: city.name, path: locationPath(city.slug) },

@@ -1,47 +1,69 @@
 import siteImage from "@/utils/site-image";
 import { branches } from "@/config/contact-data";
+import frontend_paths, { industryPath, servicePath } from "@/config/frontend-route-paths";
 
 // City landing pages — /locations/<slug>
 //
-// ⚠️ PLACEHOLDER CONTENT — NOT CLIENT-APPROVED ⚠️
+// COPY SOURCE: "DTSS Website Revised Content" (Google Doc), Location section,
+// Page 1 – Mumbai and Page 2 – Bengaluru. Written by the client's content
+// writer, so the headlines, overviews, CARE pillars and CTAs below are their
+// words, not placeholders. The earlier invented copy — areas-covered lists,
+// FAQs and "serving since" years — has been removed rather than kept
+// alongside, so there is nothing unapproved left on these pages.
 //
-// Everything marked `// TODO(client)` below was written to fill the layout so
-// the pages can be reviewed. It is plausible but UNVERIFIED, and must be
-// replaced with real figures before this goes anywhere near production. The
-// fields that are NOT marked are derived from data already in the repo and are
-// safe: office addresses come from contact-data.js (the dtss.in branch
-// locator), and the service and industry lists are the real ones.
+// ⚠️ ONE THING STILL NEEDS A DECISION BEFORE PUBLICATION
 //
-// WHY CITY PAGES NEED REAL CONTENT
+// The writer flagged it themselves, twice, in the source document:
 //
-// A set of pages that differ only by a swapped city name is what Google calls
-// a doorway page, and they get filtered out of results — occasionally with a
-// manual action attached. What makes a local landing page legitimate is
-// something true that is specific to that city. DTSS has exactly that: real
-// offices with real street addresses, five in Bengaluru and three around
-// Mumbai. Those are the anchor of each page; the editorial copy is secondary.
+//   "Industry and service counts represent the overall DTSS portfolio.
+//    Regional availability needs confirmation before publication."
 //
-// So when this content is replaced, keep the per-city parts genuinely
-// different — the areas list, the FAQs, the intro. Do not let them collapse
-// into one paragraph with the name changed.
+// So "7 Industry Verticals" and "11 Service Categories" are company-wide
+// figures shown on a page about one city. That footnote is rendered on the
+// page (see `statsFootnote`) rather than dropped, because quietly presenting a
+// national figure as a city figure is the kind of claim a client gets asked
+// about. Delete the footnote once the regional numbers are confirmed.
 //
 // MOVING THIS TO THE DATABASE LATER
 //
-// This file is shaped like a content record on purpose: flat fields, arrays of
-// plain objects, no JSX. A `locations` table takes these column for column —
-// slug, name, state, headline, intro, areas (JSON), highlights (JSON), faqs
-// (JSON) — so the admin screen can replace this file without the page
-// template changing.
+// Shaped like a content record on purpose: flat fields and arrays of plain
+// objects, no JSX. A `locations` table takes it column for column, so the
+// admin screen can replace this file without the page template changing.
 
 // Offices are not duplicated here. contact-data.js is the single source for
-// addresses, and a page asks it for the offices in its own city — so adding a
-// branch there makes it appear on the city page automatically, and the two can
-// never disagree.
+// addresses, so adding a branch there makes it appear on the city page, the
+// contact page and the LocalBusiness schema at once, and the three can never
+// disagree.
 //
 // `cities` lets one page claim more than one branch city: the Mumbai page
-// should show the Navi Mumbai office, because someone searching for staff in
-// Mumbai considers Vashi part of the same market.
+// shows the Navi Mumbai office because the writer grouped it under "the Mumbai
+// Metropolitan Region", and someone searching for Mumbai considers Vashi part
+// of that market.
 const officesIn = (cities) => branches.filter((branch) => cities.includes(branch.city));
+
+// Section 5 on both pages. Identical for the two cities in the source document
+// — the writer's note on the Bengaluru page reads "The service cards can
+// follow the same structure as the Mumbai page" — so it is declared once.
+//
+// The descriptions are the writer's, which are shorter than the `short` field
+// in services-data.js and sized for a card grid.
+export const locationSolutions = [
+  { slug: "engineering-services", name: "Engineering Services", description: "Technical operations and infrastructure maintenance." },
+  { slug: "housekeeping-soft-services", name: "Soft Services", description: "Professional cleaning, hygiene and housekeeping solutions." },
+  { slug: "office-support-staffing-services", name: "Business Support Services", description: "Support for everyday business operations." },
+  { slug: "manufacturing-production-support", name: "Production Support Services", description: "Operational support for manufacturing environments." },
+  { slug: "horticulture-services", name: "Horticulture Services", description: "Landscape and green space maintenance." },
+  { slug: "pest-control-services", name: "Pest Control Services", description: "Pest management solutions for facility environments." },
+  { slug: "hospitality-services", name: "Hospitality Services", description: "Professional hospitality and workplace support." },
+  { slug: "pharmaceutical-facility-services", name: "Pharma Solutions", description: "Specialised facility support for pharmaceutical environments." },
+  { slug: "floor-care-services", name: "Floor Care Services", description: "Professional floor maintenance solutions." },
+  { slug: "laundry-management", name: "Laundry Management", description: "Organised laundry and linen management services." },
+  { slug: "payroll-services", name: "Payroll Services", description: "Payroll administration and workforce support." },
+].map((solution) => ({ ...solution, href: servicePath(solution.slug) }));
+
+// The writer's footnote on the Our Presence stats, shown on both pages.
+export const statsFootnote =
+  "Industry and service counts represent the overall DTSS portfolio. Regional availability is being confirmed.";
 
 export const locationsIndex = {
   eyebrow: "Locations",
@@ -56,103 +78,166 @@ export const locations = [
     slug: "mumbai",
     name: "Mumbai",
     state: "Maharashtra",
-    // Used in <title> and the H1. Kept per city rather than generated, so a
-    // city can be given its own angle instead of a template.
-    headline: "Integrated facility management services in Mumbai",
-    // TODO(client): verify before production
+
+    // --- Section 1: hero ---
+    headline: "Integrated Facility Management Services in Mumbai",
     intro:
-      "Our Mumbai teams run housekeeping, engineering and support services across commercial towers, pharmaceutical plants and healthcare campuses in the MMR — operated from our Andheri East regional office with branches in Goregaon and Navi Mumbai.",
-    offices: officesIn(["Mumbai", "Navi Mumbai"]),
-    // TODO(client): confirm the areas actually serviced
-    areas: [
-      "Andheri East & West",
-      "Bandra Kurla Complex",
-      "Lower Parel",
-      "Goregaon & Malad",
-      "Powai",
-      "Thane",
-      "Navi Mumbai — Vashi, Sanpada, Turbhe",
-      "Taloja & Rabale industrial belts",
-    ],
-    // TODO(client): every number here is a placeholder
+      "Delivering reliable, compliant and technology-enabled facility management solutions to support businesses across the Mumbai Metropolitan Region.",
+    heroCta: { label: "Connect With Our Mumbai Team", href: `${frontend_paths.CONTACT}#form` },
+
+    // --- Section 2: overview ---
+    overview: {
+      title: "Local Presence. Integrated Expertise.",
+      paragraphs: [
+        "As one of India's leading Integrated Facility Management service providers, DTSS brings its operational expertise to businesses across the Mumbai Metropolitan Region.",
+        "With offices in Andheri, Goregaon and Navi Mumbai, DTSS offers integrated solutions that address the diverse facility management requirements of commercial establishments, manufacturing facilities, healthcare institutions and other business environments.",
+        "Through its CARE philosophy, skilled workforce and technology-enabled solutions, DTSS helps organisations maintain safe, compliant and efficient facilities.",
+      ],
+    },
+
+    // --- Section 3: our presence ---
+    presence: {
+      title: "Closer to Your Business",
+      description:
+        "Our regional office and branch network support local coordination, service delivery and operational requirements across the Mumbai Metropolitan Region.",
+    },
     highlights: [
-      { label: "Offices in the region", value: "3" },
-      { label: "Serving since", value: "2012" },
-      { label: "Response time", value: "24 hrs" },
+      { value: "3", label: "Offices" },
+      { value: "7", label: "Industry Verticals" },
+      { value: "11", label: "Service Categories" },
     ],
-    // TODO(client): rewrite with real answers
-    faqs: [
-      {
-        question: "Which parts of Mumbai does DTSS cover?",
-        answer:
-          "We service sites across the Mumbai Metropolitan Region, from the island city through the western and central suburbs to Navi Mumbai and the Taloja and Rabale industrial belts. Our Andheri East office coordinates deployment across all three.",
-      },
-      {
-        question: "How quickly can staff be deployed at a Mumbai site?",
-        answer:
-          "For most requirements we complete a site survey within one working day and present a manning plan with costs shortly after. Deployment timelines depend on headcount, shift pattern and any client-specific background checks.",
-      },
-      {
-        question: "Does DTSS handle statutory compliance for Mumbai sites?",
-        answer:
-          "Yes. PF, ESIC, professional tax, minimum wages and contract labour licensing are managed centrally and the compliance documents are submitted with each monthly invoice.",
-      },
-      {
-        question: "Can one contract cover several Mumbai locations?",
-        answer:
-          "Yes. Multi-site clients in the region run under a single contract with one point of contact, consolidated billing and a single reporting dashboard across all their sites.",
-      },
-    ],
+
+    // --- Section 4: industries ---
+    // Order is the writer's, and differs between the two cities on purpose —
+    // Mumbai leads with Commercial Spaces, Bengaluru with Data Centres.
+    industriesSection: {
+      title: "Specialised Expertise Across Diverse Industries",
+      description:
+        "DTSS understands the distinct operational requirements of different industries and offers facility management solutions aligned with their business environments.",
+      cta: { label: "Explore Our Industries", href: frontend_paths.INDUSTRIES },
+      order: [
+        "commercial-spaces",
+        "manufacturing",
+        "pharmaceutical",
+        "healthcare",
+        "data-centres",
+        "residential",
+        "education",
+      ],
+    },
+
+    // --- Section 5: solutions ---
+    solutionsSection: {
+      title: "Comprehensive Solutions. One Integrated Approach.",
+      description:
+        "From engineering and technical operations to workplace hygiene and business support, DTSS offers a comprehensive portfolio of facility management solutions.",
+      cta: { label: "Explore Our Solutions", href: frontend_paths.SERVICES },
+    },
+
+    // --- Section 6: CARE advantage ---
+    care: {
+      title: "Every Facility. Every Service. Built Around CARE.",
+      pillars: [
+        { letter: "C", name: "Compliance", description: "Facility operations aligned with applicable statutory and safety requirements." },
+        { letter: "A", name: "Assurance", description: "Defined service processes and quality-focused delivery." },
+        { letter: "R", name: "Reliability", description: "Dependable operational support to maintain business continuity." },
+        { letter: "E", name: "Efficiency", description: "Effective utilisation of people, processes and technology." },
+      ],
+    },
+
+    // --- Section 7: offices ---
+    officesSection: {
+      title: "Find a DTSS Office Near You",
+      description:
+        "Connect with our regional and branch offices across the Mumbai Metropolitan Region for your facility management requirements.",
+    },
+    offices: officesIn(["Mumbai", "Navi Mumbai"]),
+
+    // --- Section 8: closing CTA ---
+    closing: {
+      title: "Your Facility Management Partner in Mumbai",
+      description:
+        "Connect with our Mumbai team to explore integrated facility management solutions tailored to your operational requirements.",
+      cta: { label: "Get in Touch", href: `${frontend_paths.CONTACT}#form` },
+    },
   },
+
   {
     slug: "bengaluru",
     name: "Bengaluru",
     state: "Karnataka",
-    headline: "Integrated facility management services in Bengaluru",
-    // TODO(client): verify before production
+
+    headline: "Integrated Facility Management Services in Bengaluru",
     intro:
-      "Bengaluru is where DTSS is headquartered. Five offices across the city — Vasanth Nagar, HSR Layout, Electronic City, Mahadevapura and Bidadi — put a supervisor within reach of every major tech park and industrial corridor in the region.",
-    offices: officesIn(["Bengaluru"]),
-    // TODO(client): confirm the areas actually serviced
-    areas: [
-      "Vasanth Nagar & CBD",
-      "HSR Layout & Koramangala",
-      "Electronic City",
-      "Whitefield & Mahadevapura",
-      "Outer Ring Road — Marathahalli to Hebbal",
-      "Bidadi & Ramanagara industrial belt",
-      "Peenya & Yeshwanthpur",
-      "Devanahalli & airport corridor",
-    ],
-    // TODO(client): every number here is a placeholder
+      "Supporting dynamic business environments with specialised expertise, dependable facility operations and technology-enabled solutions.",
+    heroCta: { label: "Connect With Our Bengaluru Team", href: `${frontend_paths.CONTACT}#form` },
+
+    overview: {
+      title: "Strong Foundations. Integrated Facility Management.",
+      paragraphs: [
+        "Bengaluru is home to DTSS's corporate office and forms an important part of its operational network in India.",
+        "With offices across Vasanth Nagar, HSR Layout, Electronic City, Mahadevapura and Bidadi, DTSS brings integrated facility management expertise closer to businesses across the region.",
+        "From technology-driven workplaces and data centres to manufacturing facilities and commercial establishments, DTSS offers solutions that address diverse operational requirements through skilled professionals, structured processes and its CARE philosophy.",
+      ],
+    },
+
+    presence: {
+      title: "A Strong Regional Network",
+      description:
+        "Our corporate office and regional branch network support service coordination and facility management requirements across Bengaluru and surrounding areas.",
+    },
     highlights: [
-      { label: "Offices in the city", value: "5" },
-      { label: "Head office since", value: "2009" },
-      { label: "Response time", value: "24 hrs" },
+      { value: "5", label: "Offices" },
+      { value: "7", label: "Industry Verticals" },
+      { value: "11", label: "Service Categories" },
     ],
-    // TODO(client): rewrite with real answers
-    faqs: [
-      {
-        question: "Where is the DTSS head office in Bengaluru?",
-        answer:
-          "Our head office is at Corporate Miller, Thimmaiah Road, Vasanth Nagar, in front of the BBMP office. We also run branches in HSR Layout, Electronic City, Mahadevapura and Bidadi.",
-      },
-      {
-        question: "Does DTSS service tech parks and SEZ campuses?",
-        answer:
-          "Yes. Commercial and IT/ITES campuses are one of our core sectors, covering housekeeping, technical services, front-of-house and support staff under a single integrated contract.",
-      },
-      {
-        question: "Can DTSS support manufacturing units around Bidadi?",
-        answer:
-          "Yes. Our Bidadi office was opened to serve the industrial belt towards Ramanagara, covering production support, soft services and engineering for manufacturing clients.",
-      },
-      {
-        question: "Is the same team available across all Bengaluru sites?",
-        answer:
-          "Each site has its own deployed team, but they work to the same SOPs, training programme and audit standard, under one account manager who covers all of a client's locations in the city.",
-      },
-    ],
+
+    industriesSection: {
+      title: "Facility Expertise for Evolving Business Environments",
+      description:
+        "DTSS offers industry-specific facility management solutions that address the operational, technical and compliance requirements of diverse business sectors.",
+      cta: { label: "Explore Our Industries", href: frontend_paths.INDUSTRIES },
+      order: [
+        "data-centres",
+        "commercial-spaces",
+        "manufacturing",
+        "pharmaceutical",
+        "healthcare",
+        "residential",
+        "education",
+      ],
+    },
+
+    solutionsSection: {
+      title: "Integrated Solutions for Operational Excellence",
+      description:
+        "DTSS combines technical expertise, professional facility services and business support solutions to help organisations maintain efficient and dependable operations.",
+      cta: { label: "Explore Our Solutions", href: frontend_paths.SERVICES },
+    },
+
+    care: {
+      title: "A Consistent Framework for Facility Excellence",
+      pillars: [
+        { letter: "C", name: "Compliance", description: "Structured processes that support regulatory and operational requirements." },
+        { letter: "A", name: "Assurance", description: "Quality-focused service delivery and operational accountability." },
+        { letter: "R", name: "Reliability", description: "Consistent facility support across diverse business environments." },
+        { letter: "E", name: "Efficiency", description: "Technology, workforce and process integration for effective operations." },
+      ],
+    },
+
+    officesSection: {
+      title: "Connect With Our Bengaluru Offices",
+      description:
+        "Find your nearest DTSS office to discuss your facility management and operational support requirements.",
+    },
+    offices: officesIn(["Bengaluru"]),
+
+    closing: {
+      title: "Your Facility Management Partner in Bengaluru",
+      description:
+        "Discover how DTSS can support your business with integrated facility management solutions aligned with your operational needs.",
+      cta: { label: "Get in Touch", href: `${frontend_paths.CONTACT}#form` },
+    },
   },
 ];
 
@@ -161,3 +246,7 @@ export const getLocation = (slug) => locations.find((location) => location.slug 
 // Every other city, for the "also serving" links at the foot of each page.
 // Internal links between the city pages are what stop them being orphans.
 export const otherLocations = (slug) => locations.filter((location) => location.slug !== slug);
+
+// Re-exported so the page can order its industry cards the writer's way
+// without importing the path helper itself.
+export const industryHref = industryPath;

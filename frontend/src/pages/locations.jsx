@@ -46,8 +46,8 @@ const LocationsPage = () => (
               <p className="text-sm leading-relaxed text-ink/70">{location.intro}</p>
 
               <p className="mt-auto text-xs font-medium text-ink/50">
-                {location.offices.length} {location.offices.length === 1 ? "office" : "offices"} ·{" "}
-                {location.areas.length} areas covered
+                {location.offices.length} {location.offices.length === 1 ? "office" : "offices"} in{" "}
+                {location.state}
               </p>
             </Link>
           </Reveal>

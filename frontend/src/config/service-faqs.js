@@ -35,7 +35,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "soft-services": [
+  "housekeeping-soft-services": [
     {
       question: "What is included in DTSS soft services?",
       answer:
@@ -53,7 +53,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "business-support-services": [
+  "office-support-staffing-services": [
     {
       question: "Which roles do your business support services cover?",
       answer:
@@ -71,7 +71,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "production-support-services": [
+  "manufacturing-production-support": [
     {
       question: "Which manufacturing sectors do you provide production support to?",
       answer:
@@ -143,7 +143,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "pharma-solutions": [
+  "pharmaceutical-facility-services": [
     {
       question: "How do pharma solutions support regulatory preparedness?",
       answer:
