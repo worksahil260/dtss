@@ -49,7 +49,7 @@ export const services = [
     short: "Enhancing asset performance, infrastructure reliability and operational efficiency.",
     icon: dtssImage("img/our-services/engineering-services.png"),
     banner: siteImage("services/engineering-services.jpg"),
-    title: "Engineering reliability. Delivering excellence through CARE.",
+    title: "How Does DTSS Ensure Reliability Across Your Facility?",
     subcopy:
       "Comprehensive engineering and maintenance solutions designed to protect critical assets, minimise operational disruptions and optimise infrastructure performance.",
     heroCta: auditCta,
@@ -67,7 +67,7 @@ export const services = [
       {
         type: "features",
         eyebrow: "What we deliver",
-        title: "Our expertise includes.",
+        title: "What Does Our Engineering Expertise Cover?",
         items: [
           {
             title: "Utility operations and maintenance",
@@ -1105,7 +1105,7 @@ export const getService = (slug) => services.find((service) => service.slug === 
 
 export const servicesIndex = {
   eyebrow: "Our solutions",
-  title: "Eleven service lines. One accountable partner.",
+  title: "How Does DTSS Bring 11 Services Together?",
   description:
     "Engineering to horticulture, pest control to laundry. Scope what you need today and add lines as your site grows.",
 };

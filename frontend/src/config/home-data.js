@@ -34,7 +34,7 @@ export const heroData = {
 // SECTION 2 — about us / overview
 export const aboutSection = {
   eyebrow: "01 — About us",
-  title: "Transforming facilities. Enhancing business performance.",
+  title: "What Makes DTSS a Trusted Facility Management Partner?",
   paragraphs: [
     "Dusters Total Solutions Services (DTSS), an SIS Group enterprise, is one of India's leading Integrated Facility Management service providers.",
     "Combining skilled professionals, technology and structured operational processes, we deliver customised solutions across diverse industries.",
@@ -48,7 +48,7 @@ export const aboutSection = {
 // SECTION 3 — our CARE philosophy
 export const outcomesSection = {
   eyebrow: "02 — Our CARE philosophy",
-  title: "Four pillars. One commitment to excellence.",
+  title: "What Makes CARE the Foundation of DTSS?",
   description:
     "CARE is at the core of everything we do. It defines our approach to delivering accountable, consistent and performance-driven facility management solutions.",
   items: [
@@ -121,7 +121,7 @@ const industryBlurbs = {
 
 export const industriesSection = {
   eyebrow: "04 — Industries we serve",
-  title: "Industry-specific expertise. CARE across every facility.",
+  title: "What Makes Our Facility Management Solutions Industry-Specific ?",
   description:
     "Every industry has unique operational challenges. DTSS delivers customised facility management solutions that align with industry requirements, regulatory standards and business objectives.",
   cta: { label: "Read more", href: frontend_paths.INDUSTRIES },
@@ -153,7 +153,7 @@ const serviceBlurbs = {
 
 export const servicesSection = {
   eyebrow: "05 — Our services",
-  title: "Integrated services. Built around your business.",
+  title: "What Makes Our Services the Right Fit for Your Business?",
   description:
     "From everyday facility operations to specialised technical requirements, our comprehensive service portfolio delivers greater operational control, accountability and efficiency.",
   items: services.map((service) => ({
@@ -173,7 +173,7 @@ export const servicesSection = {
 // SECTION 7 — specialised solutions
 export const programmesSection = {
   eyebrow: "06 — Specialised solutions",
-  title: "Specialised expertise for complex operational requirements.",
+  title: "What Specialised Solutions Does DTSS Offer?",
   description:
     "Critical environments demand specialised knowledge, skilled professionals and precise execution. DTSS delivers targeted solutions designed around the specific operational requirements of each facility.",
   cta: { label: "Explore specialised solutions", href: frontend_paths.SERVICES },
@@ -232,7 +232,7 @@ export const programmesSection = {
 // SECTION 8 — technology & innovation / IFM 2.0
 export const technologySection = {
   eyebrow: "07 — Technology & innovation",
-  title: "Technology that strengthens every pillar of CARE.",
+  title: "How Does Innovation Support Our CARE Philosophy?",
   description:
     "We integrate digital tools, automation and advanced mechanisation into facility operations to improve visibility, strengthen accountability and optimise service performance.",
   image: siteImage("home-page/home-page-ifm.jpg"),
@@ -300,7 +300,7 @@ export const whyDtssSection = {
 // SECTION 10 — client testimonials
 export const testimonialsSection = {
   eyebrow: "09 — Testimonials",
-  title: "Trust earned through consistent performance.",
+  title: "Why Do Our Clients Trust DTSS?  ",
   description:
     "Our clients' experiences reflect our commitment to service excellence, operational accountability and dependable partnerships.",
   items: [
@@ -328,7 +328,7 @@ export const testimonialsSection = {
 // SECTION 11 — case studies
 export const caseStudiesSection = {
   eyebrow: "10 — Case studies",
-  title: "CARE in action. Delivering measurable value.",
+  title: "How Does DTSS Turn Operational Challenges into Business Outcomes?",
   description:
     "Explore how DTSS transforms operational challenges into business outcomes through customised solutions, technology and industry expertise.",
   cta: { label: "Read case studies", href: frontend_paths.CASE_STUDIES },
@@ -343,7 +343,7 @@ export const caseStudiesSection = {
 // SECTION 12 — our clients
 export const clientsSection = {
   eyebrow: "11 — Our clients",
-  title: "Trusted by leading businesses across industries.",
+  title: "Why Do Leading Businesses Choose DTSS?",
   description:
     "Building long-term partnerships through consistent service delivery, operational excellence and a shared commitment to continuous improvement.",
   items: industries
@@ -357,7 +357,7 @@ export const clientsSection = {
 
 export const commercialModelsSection = {
   eyebrow: "12 — Commercial models",
-  title: "Three commercial models. You choose how risk is shared.",
+  title: "Which DTSS Commercial Model Is Right for You?",
   description:
     "Every model comes with the same team, the same platform and the same CARE scorecard. Only the way we bill changes.",
   items: [
@@ -426,7 +426,7 @@ export const faqSection = {
 
 export const groupSection = {
   eyebrow: "14 — SIS Group",
-  title: "Part of SIS Group. Built for critical operations.",
+  title: "What Advantages Does SIS Group Bring to DTSS?",
   description:
     "DTSS is the facility management arm of SIS Group, one of India's largest security, facility management and cash logistics companies. That means institutional balance-sheet strength, group-level compliance and a bench of trained people that no standalone operator can match.",
   image: siteImage("about/sis-market-leader.jpg"),

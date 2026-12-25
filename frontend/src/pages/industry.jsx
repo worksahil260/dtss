@@ -87,7 +87,7 @@ const IndustryPage = () => {
       <Section id="solutions">
         <SectionHeader
           eyebrow="Specialised solutions"
-          title={`Programmes built for ${name.toLowerCase()}.`}
+          title={`How Does DTSS Address Specialised Manufacturing Needs?`}
           description="Each programme comes with its own SOPs, machines, chemicals and checklists — scoped to your site."
         />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

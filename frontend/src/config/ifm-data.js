@@ -19,7 +19,7 @@ export const ifmPages = [
     eyebrow: "IFM 2.0",
     description:
       "Integrating environmental responsibility, social development and ethical governance into everyday business operations.",
-    title: "Building a sustainable future through CARE.",
+    title: "How Does DTSS Integrate ESG into Facility Management?",
     subcopy:
       "Embedding responsible practices across facility operations to create lasting environmental, social and economic value.",
     banner: siteImage("ifm-2-0/esg.jpg"),
@@ -154,7 +154,7 @@ export const ifmPages = [
     eyebrow: "IFM 2.0",
     description:
       "Enabling smarter, transparent and accountable facility operations through integrated digital solutions.",
-    title: "Smarter operations. Greater visibility. Powered by CARE.",
+    title: "How Does DTSS Bring Transparency to Everyday Facility Operations?",
     subcopy:
       "Technology-enabled facility management solutions that enhance operational transparency, service accountability and efficiency.",
     banner: siteImage("ifm-2-0/digitisation.jpg"),
@@ -292,7 +292,7 @@ export const ifmPages = [
     eyebrow: "IFM 2.0",
     description:
       "Enhancing cleaning productivity, service consistency and resource efficiency through advanced mechanisation and automation.",
-    title: "Intelligent technology. Consistent performance. Driven by CARE.",
+    title: "How Does DTSS Combine Intelligent Technology with CARE?",
     subcopy:
       "Advanced automation and mechanised cleaning solutions designed to improve productivity, maintain service standards and optimise facility operations.",
     banner: siteImage("ifm-2-0/automation.jpg"),
@@ -419,7 +419,7 @@ export const ifmPages = [
     eyebrow: "IFM 2.0",
     description:
       "Flexible facility management contract models aligned with business requirements, service expectations and operational outcomes.",
-    title: "Your business requirements. Our flexible solutions.",
+    title: "What Makes Our Contract Models Flexible and Accountable?",
     subcopy:
       "Customised contract models designed to deliver service accountability, operational flexibility and measurable value through CARE.",
     banner: siteImage("ifm-2-0/contract-models.jpg"),
@@ -519,7 +519,7 @@ export const ifmPages = [
     eyebrow: "IFM 2.0",
     description:
       "Delivering greater operational value through efficient resource management and performance-driven commercial models.",
-    title: "Optimising costs without compromising performance.",
+    title: "How Does DTSS Improve Efficiency While Controlling Costs?",
     subcopy:
       "Integrated facility management solutions that balance service excellence, operational efficiency and long-term cost optimisation.",
     banner: siteImage("ifm-2-0/cost-optimisation.jpg"),

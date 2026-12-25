@@ -41,7 +41,7 @@ export const industries = [
       "We are experienced at delivering the specific requirements of manufacturing sites, from large multi-building campuses to smaller facilities.",
     cardImage: siteImage("industries/manufacturing.jpg"),
     banner: siteImage("industries/manufacturing.jpg"),
-    title: "Powering manufacturing excellence through CARE.",
+    title: "How Does DTSS Address the Unique Needs of Manufacturing Facilities?",
     subcopy:
       "Integrated Facility Management solutions designed to strengthen compliance, improve operational reliability and enhance manufacturing productivity.",
     heroCta: auditCta,
@@ -52,7 +52,7 @@ export const industries = [
       { value: "34", label: "SBUs" },
     ],
     overview: {
-      title: "Building facilities that keep manufacturing moving.",
+      title: "What Does It Take to Keep Manufacturing Moving?",
       paragraphs: [
         "In manufacturing, productivity depends on much more than machinery. It requires a safe working environment, reliable utilities, skilled manpower and consistent facility operations.",
         "At DTSS, we deliver technology-enabled Integrated Facility Management (IFM) solutions tailored to the unique requirements of manufacturing facilities. From production support and engineering services to industrial hygiene and utility management, our solutions help businesses maintain operational continuity while focusing on their core manufacturing activities.",
@@ -149,7 +149,7 @@ export const industries = [
       },
     ],
     expertise: {
-      title: "Our expertise across manufacturing segments.",
+      title: "How Does Our Expertise Vary Across Manufacturing Segments?",
       items: [
         {
           title: "Manufacturing segments",
@@ -189,7 +189,7 @@ export const industries = [
     cardImage: siteImage("industries/pharmaceuticals.jpg"),
     banner: siteImage("industries/pharmaceuticals.jpg"),
     video: corporateVideo,
-    title: "Precision in every process. CARE in every operation.",
+    title: "How Does CARE Strengthen Pharmaceutical Operations?",
     subcopy:
       "Specialised Integrated Facility Management solutions that strengthen compliance, support product integrity and enhance operational performance across pharmaceutical facilities.",
     heroCta: auditCta,
@@ -200,7 +200,7 @@ export const industries = [
       { value: "34", label: "Strategic business units" },
     ],
     overview: {
-      title: "Supporting pharmaceutical excellence beyond production.",
+      title: "How Does DTSS Support Quality Across Pharmaceutical Facilities?",
       paragraphs: [
         "In the pharmaceutical industry, maintaining a controlled environment is essential to product quality, regulatory compliance and business continuity. Every facility operation, from cleanroom hygiene to critical utility maintenance, plays an important role in maintaining these standards.",
         "At DTSS, we deliver specialised, technology-enabled Integrated Facility Management (IFM) solutions tailored to the stringent requirements of pharmaceutical facilities.",
@@ -299,7 +299,7 @@ export const industries = [
       },
     ],
     expertise: {
-      title: "What we bring to every pharmaceutical site.",
+      title: "What we bring to every pharmaceutical site. ? ",
       items: [
         {
           title: "Production Support Services",
@@ -391,7 +391,7 @@ export const industries = [
       "The greatest success we know is to help the healthcare industry succeed in providing community care and public well-being.",
     cardImage: siteImage("industries/healthcare.jpg"),
     banner: siteImage("industries/healthcare.jpg"),
-    title: "Better healthcare begins with better CARE.",
+    title: "How Does CARE Strengthen Healthcare Operations?",
     subcopy:
       "Specialised Integrated Facility Management solutions designed to strengthen infection prevention, enhance patient experience and support uninterrupted healthcare operations.",
     heroCta: auditCta,
@@ -402,7 +402,7 @@ export const industries = [
       { value: "41", label: "Strategic business units" },
     ],
     overview: {
-      title: "Creating the right environment for better patient care.",
+      title: "How Does DTSS Help Create Safer Spaces for Patients?",
       paragraphs: [
         "In healthcare, the quality of care extends beyond medical treatment. A hygienic environment, reliable infrastructure and responsive facility operations are equally important to the safety and well-being of patients, medical professionals and visitors.",
         "At DTSS, we deliver specialised, digitally enabled Integrated Facility Management (IFM) solutions tailored to the complex requirements of healthcare facilities.",
@@ -581,7 +581,7 @@ export const industries = [
     cardImage: siteImage("industries/commercial.jpg"),
     banner: siteImage("industries/commercial.jpg"),
     video: corporateVideo,
-    title: "Transforming workplaces. Elevating experiences through CARE.",
+    title: "How Does DTSS Improve the Everyday Workplace Experience ?",
     subcopy:
       "Integrated Facility Management solutions designed to enhance workplace experience, strengthen operational reliability and improve business efficiency.",
     heroCta: auditCta,
@@ -592,7 +592,7 @@ export const industries = [
       { value: "34", label: "Strategic business units" },
     ],
     overview: {
-      title: "Creating workplaces that perform beyond expectations.",
+      title: "What Does It Take to Create a High-Performing Workplace?",
       paragraphs: [
         "A well-managed workplace does more than provide a comfortable working environment. It influences employee productivity, organisational performance, customer experience and business continuity.",
         "At DTSS, we deliver technology-enabled Integrated Facility Management (IFM) solutions tailored to the evolving requirements of corporate offices, commercial establishments and co-working spaces.",
@@ -694,7 +694,7 @@ export const industries = [
       },
     ],
     expertise: {
-      title: "What we bring to every workplace.",
+      title: "What we bring to every workplace ?",
       items: [
         {
           title: "Business Support Services",
@@ -779,7 +779,7 @@ export const industries = [
     cardImage: siteImage("industries/data-centrres.jpg"),
     banner: siteImage("industries/data-centrres.jpg"),
     video: corporateVideo,
-    title: "Powering critical infrastructure through CARE.",
+    title: "How Does CARE Support Reliable Data Centre Operations?",
     subcopy:
       "Specialised Integrated Facility Management solutions designed to protect critical assets, enhance operational uptime and optimise data centre performance.",
     heroCta: auditCta,
@@ -790,7 +790,7 @@ export const industries = [
       { value: "34", label: "Strategic business units" },
     ],
     overview: {
-      title: "Supporting the infrastructure behind a connected world.",
+      title: "How Does DTSS Strengthen Digital Infrastructure?",
       paragraphs: [
         "Data centres are the backbone of an increasingly digital world, where infrastructure reliability, environmental control and uninterrupted operations are essential to business continuity.",
         "At DTSS, we deliver specialised, technology-enabled Integrated Facility Management (IFM) solutions tailored to the critical requirements of data centre environments.",
@@ -886,7 +886,7 @@ export const industries = [
       },
     ],
     expertise: {
-      title: "What we bring to every data centre.",
+      title: "What we bring to every data centre ?",
       items: [
         {
           title: "Critical Infrastructure Support Services",
@@ -964,7 +964,7 @@ export const industries = [
     cardImage: siteImage("industries/residential.jpg"),
     banner: siteImage("industries/residential.jpg"),
     video: corporateVideo,
-    title: "Elevating everyday living through CARE.",
+    title: "How Does CARE Improve Life in Residential Communities?",
     subcopy:
       "Integrated Facility Management solutions designed to enhance resident experience, maintain infrastructure reliability and create well-managed residential communities.",
     heroCta: auditCta,
@@ -975,7 +975,7 @@ export const industries = [
       { value: "22", label: "Strategic business units" },
     ],
     overview: {
-      title: "Creating communities where better living comes naturally.",
+      title: "How Does DTSS Improve the Quality of Community Living?",
       paragraphs: [
         "A residential space is more than a collection of homes. It is a shared environment where cleanliness, safety, comfort and reliable infrastructure shape the everyday living experience.",
         "At DTSS, we deliver technology-enabled Integrated Facility Management (IFM) solutions tailored to the unique requirements of residential complexes, gated communities and townships.",
@@ -1071,7 +1071,7 @@ export const industries = [
       },
     ],
     expertise: {
-      title: "What we bring to every community.",
+      title: "What we bring to every community.?",
       items: [
         {
           title: "Residential Community Support Services",
@@ -1147,7 +1147,7 @@ export const industries = [
     cardImage: siteImage("industries/educational.jpg"),
     banner: siteImage("industries/educational.jpg"),
     video: corporateVideo,
-    title: "Nurturing better learning environments through CARE.",
+    title: "How Does CARE Support Healthier Learning Environments?",
     subcopy:
       "Integrated Facility Management solutions designed to enhance campus hygiene, strengthen infrastructure reliability and support student well-being.",
     heroCta: auditCta,
@@ -1159,7 +1159,7 @@ export const industries = [
       { value: "22", label: "Strategic business units" },
     ],
     overview: {
-      title: "Creating environments where learning can thrive.",
+      title: "What Does It Take to Create a Healthy Learning Environment?",
       paragraphs: [
         "An educational institution is more than a place of learning. It is an environment where students grow, educators inspire and communities build their future. Maintaining a safe, hygienic and comfortable campus is essential to supporting this experience.",
         "At DTSS, we deliver technology-enabled Integrated Facility Management (IFM) solutions tailored to the diverse requirements of educational institutions.",
@@ -1344,7 +1344,7 @@ export const getIndustry = (slug) => industries.find((industry) => industry.slug
 
 export const industriesIndex = {
   eyebrow: "Industries we serve",
-  title: "Every industry gets its own practice, not a generic service list.",
+  title: "How Does DTSS Prepare Its Teams for Your Industry?",
   description:
     "Sector specialists, sector SOPs, sector training. Your site is run by people who know your floor, your audits and your risks.",
 };

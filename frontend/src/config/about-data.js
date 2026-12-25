@@ -3,7 +3,7 @@ import siteImage from "@/utils/site-image";
 
 export const aboutHero = {
   eyebrow: "About us",
-  title: "One of India's leading integrated facility management providers.",
+  title: "What Sets DTSS Apart in Integrated Facility Management?",
   description: `Dusters Total Solutions Services Pvt. Ltd. (DTSS), an SIS Group Enterprise, is a leading Indian Integrated Facility Management (IFM) provider founded in Bengaluru in 1994.
 
 Combining industry expertise, skilled professionals, and technology-enabled operations, DTSS delivers comprehensive facility solutions across sectors including healthcare, pharmaceuticals, manufacturing, commercial spaces, data centres, education, and residential communities. Beyond basic maintenance, DTSS focuses on creating safe, productive, and sustainable environments that drive long-term business growth.`,

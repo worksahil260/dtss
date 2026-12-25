@@ -12,7 +12,7 @@ const IfmIndexPage = () => {
     <>
       <PageHero
         eyebrow="IFM 2.0"
-        title="Machines on the floor. Data in the boardroom."
+        title="How Does DTSS Reduce Costs and Improve Operational Control?"
         description="Mechanisation lowers cost and variance. Digitisation makes it visible. ESG, compliance and flexible commercial models come standard with every DTSS contract."
         breadcrumbs={[{ label: "IFM 2.0" }]}
         image={siteImage("ifm-2-0/ifm-index.jpg")}
