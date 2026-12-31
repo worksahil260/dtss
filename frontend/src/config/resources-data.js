@@ -324,7 +324,7 @@ export const blogs = [
     ],
   },
   {
-    slug: "revolutionizing-facility-management",
+    slug: "revolutionising-facility-management",
     title: "Revolutionising facility management: the rise of robotics and smart automation",
     tag: "Automation",
     readTime: "5 min read",

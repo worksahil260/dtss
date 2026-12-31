@@ -5,7 +5,10 @@ import siteImage from "@/utils/site-image";
 // helper for the compliance document library: files live under dtss.in/img/compliance
 const complianceFile = (path) => dtssImage(`img/compliance/${path}`);
 
-const contactCta = (label) => ({ label, href: `${frontend_paths.CONTACT}#form` });
+const contactCta = (label) => ({
+  label,
+  href: `${frontend_paths.CONTACT}#form`,
+});
 
 // each ifm page carries:
 //   description — the short IFM 2.0 summary used on cards and in the nav
@@ -136,15 +139,22 @@ export const ifmPages = [
         // recorded against FY 2024-25.
         reportKey: "esg-report-fy-2024-25",
         files: [
-          { label: "ESG Report FY 2024-25", href: dtssImage("data/ESG_Report_FY_2024-25.zip") },
-          { label: "ESG Report FY 2023-24", href: dtssImage("data/ESG_Report_FY_2023-24.zip") },
+          {
+            label: "ESG Report FY 2024-25",
+            href: dtssImage("data/ESG_Report_FY_2024-25.zip"),
+          },
+          {
+            label: "ESG Report FY 2023-24",
+            href: dtssImage("data/ESG_Report_FY_2023-24.zip"),
+          },
         ],
       },
     ],
     closing: {
       eyebrow: "ESG",
       title: "Responsible today. Resilient tomorrow.",
-      description: "Building sustainable environments and stronger partnerships through CARE.",
+      description:
+        "Building sustainable environments and stronger partnerships through CARE.",
       primaryCta: contactCta("Connect with DTSS"),
     },
   },
@@ -509,7 +519,8 @@ export const ifmPages = [
     closing: {
       eyebrow: "Contract models",
       title: "Flexible partnerships. Measurable performance.",
-      description: "The right contract. The right solution. Delivered with CARE.",
+      description:
+        "The right contract. The right solution. Delivered with CARE.",
       primaryCta: contactCta("Discuss your facility requirements"),
     },
   },
@@ -577,7 +588,8 @@ export const ifmPages = [
       {
         type: "intro",
         eyebrow: "Contract management",
-        title: "Simplifying contract management for greater operational control.",
+        title:
+          "Simplifying contract management for greater operational control.",
         paragraphs: [
           "Our integrated approach brings service delivery, resource planning, vendor coordination and performance monitoring together under a structured management framework.",
           "This enables organisations to improve operational visibility, simplify contract administration and strengthen accountability.",
@@ -673,227 +685,395 @@ export const ifmPages = [
       primaryCta: contactCta("Explore cost optimisation opportunities"),
     },
   },
-  // {
-  //   slug: "compliance",
-  //   name: "Compliance",
-  //   eyebrow: "IFM 2.0",
-  //   description:
-  //     "Strengthening trust through transparent governance, statutory adherence and responsible business practices.",
-  //   title: "Compliance at the core. Trust in every operation.",
-  //   subcopy:
-  //     "Our commitment to ethical governance, regulatory accountability and responsible facility management.",
-  //   banner: siteImage("ifm-2-0/compliance.jpg"),
-  //   blocks: [
-  //     {
-  //       type: "overview",
-  //       eyebrow: "Overview",
-  //       title: "Responsible business begins with compliance.",
-  //       paragraphs: [
-  //         "At DTSS, compliance is fundamental to the way we conduct our business and deliver our services. We recognise the importance of maintaining ethical standards, adhering to applicable statutory requirements and promoting transparency across our operations.",
-  //         "As the first pillar of our CARE framework, Compliance reflects our commitment to responsible service delivery, employee welfare and organisational accountability.",
-  //         "Through structured procedures, documentation and governance practices, we strive to protect the interests of our customers, employees, stakeholders and communities.",
-  //       ],
-  //     },
-  //     {
-  //       type: "documents",
-  //       eyebrow: "Corporate social responsibility",
-  //       title: "Creating meaningful value beyond business.",
-  //       description:
-  //         "Our Corporate Social Responsibility initiatives reflect our commitment to contributing towards community development, social well-being and environmental responsibility. Through structured CSR programmes and responsible partnerships, we aim to create a meaningful and lasting impact. CSR committee: Mr. Shamsher Puri, Whole-time Director · Mr. Uday Singh, Director.",
-  //       groups: [
-  //         {
-  //           title: "CSR policy",
-  //           files: [{ label: "Policy on Corporate Social Responsibility", href: complianceFile("csr/Policy on Corporate Social Responsibility.pdf") }],
-  //         },
-  //         {
-  //           title: "FY 2025-26",
-  //           files: [
-  //             { label: "Approved CSR Projects FY 26", href: complianceFile("csr/Approved CSR Projects-FY 26.pdf") },
-  //             { label: "CSR Expenses FY 26", href: complianceFile("csr/CSR Expesnes FY 26.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "FY 2024-25",
-  //           files: [
-  //             { label: "Details of CSR expenses FY 25", href: complianceFile("csr/Details of CSR expenses FY25.pdf") },
-  //             { label: "CSR Projects approved by the Board FY 25", href: complianceFile("csr/CSR Projects approved by the Board FY25.pdf") },
-  //             { label: "Approved CSR Projects FY 25", href: complianceFile("csr/Approved CSR Projects-FY 25.pdf") },
-  //             { label: "CSR Expenses FY 25", href: complianceFile("csr/CSR Expesnes FY 25.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "FY 2023-24",
-  //           files: [
-  //             { label: "Approved CSR Projects FY 24", href: complianceFile("csr/Approved CSR Projects-FY 24.pdf") },
-  //             { label: "CSR Expenses FY 24", href: complianceFile("csr/CSR Expesnes FY 24.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "FY 2022-23",
-  //           files: [
-  //             { label: "Approved CSR Projects FY 23", href: complianceFile("csr/Approved CSR Projects-FY 23.pdf") },
-  //             { label: "CSR Expenses FY 23", href: complianceFile("csr/CSR Expesnes FY 23.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "FY 2021-22",
-  //           files: [
-  //             { label: "Approved CSR Projects FY 22", href: complianceFile("csr/Approved CSR Projects-FY 22.pdf") },
-  //             { label: "CSR Expenses FY 22", href: complianceFile("csr/CSR Expesnes FY 22.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "FY 2020-21",
-  //           files: [
-  //             { label: "Approved CSR Projects FY 21", href: complianceFile("csr/Approved CSR Projects-FY 21.pdf") },
-  //             { label: "CSR Expenses FY 21", href: complianceFile("csr/CSR Expesnes FY 21.pdf") },
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       type: "documents",
-  //       eyebrow: "Indraprastha Medical Corporation, Delhi",
-  //       title: "Transparency in statutory compliance.",
-  //       description:
-  //         "Relevant statutory documents and workforce-related compliance records are maintained to support transparency and accountability in service delivery.",
-  //       groups: [
-  //         {
-  //           title: "February 2024",
-  //           files: [
-  //             { label: "ESIC Challan", href: complianceFile("Indraprastha/feb/ESIC Challan.pdf") },
-  //             { label: "PF TRRN", href: complianceFile("Indraprastha/feb/PF TRRN.pdf") },
-  //             { label: "ESIC ECR", href: complianceFile("Indraprastha/feb/ESIC ECR.pdf") },
-  //             { label: "PF ECR", href: complianceFile("Indraprastha/feb/PF ECR.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "January 2024",
-  //           files: [
-  //             { label: "ESIC Challan", href: complianceFile("Indraprastha/jan/ESIC Challan.pdf") },
-  //             { label: "PF TRRN Challan", href: complianceFile("Indraprastha/jan/PF TRRN Challan.pdf") },
-  //             { label: "PF Combined Challan", href: complianceFile("Indraprastha/jan/PF Combined challan.pdf.pdf") },
-  //             { label: "Wages Sheet Jan 2024", href: complianceFile("Indraprastha/jan/Wages sheet Jan 2024.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "December 2023",
-  //           files: [
-  //             { label: "ESIC Challan", href: complianceFile("Indraprastha/dec/ESIC Challan.pdf") },
-  //             { label: "PF TRRN", href: complianceFile("Indraprastha/dec/PF TRRN.pdf") },
-  //             { label: "PF Combined Challan", href: complianceFile("Indraprastha/dec/PF Combined challan.pdf") },
-  //             { label: "PF ECR", href: complianceFile("Indraprastha/dec/PF ECR.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "November 2023",
-  //           files: [
-  //             { label: "ESIC Challan", href: complianceFile("Indraprastha/nov/ESIC Challan.pdf") },
-  //             { label: "PF Challan", href: complianceFile("Indraprastha/nov/PF Challan.pdf") },
-  //             { label: "PF Combined Challan", href: complianceFile("Indraprastha/nov/PF Combined challan.pdf") },
-  //             { label: "PF ECR", href: complianceFile("Indraprastha/nov/PF ECR.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "October 2023",
-  //           files: [
-  //             { label: "ESIC Challan", href: complianceFile("Indraprastha/oct/ESIC Challan.pdf") },
-  //             { label: "ESIC ECR", href: complianceFile("Indraprastha/oct/ESIC ECR.pdf") },
-  //             { label: "PF Combined Challan", href: complianceFile("Indraprastha/oct/PF Combined challan.pdf") },
-  //             { label: "PF ECR", href: complianceFile("Indraprastha/oct/PF ECR.pdf") },
-  //             { label: "PF TRRN", href: complianceFile("Indraprastha/oct/PF TRRN.pdf") },
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       type: "documents",
-  //       eyebrow: "Annual reports",
-  //       title: "Transparent reporting. Responsible governance.",
-  //       description:
-  //         "Our annual reports and statutory disclosures provide stakeholders with relevant information about organisational performance, corporate governance and business operations.",
-  //       groups: [
-  //         {
-  //           title: "FY 2024-25",
-  //           files: [
-  //             { label: "Annual Return FY 25", href: complianceFile("corporate-social-responsibility-compliance/Annual Return FY 25.pdf") },
-  //             { label: "Directors Report FY 25", href: complianceFile("corporate-social-responsibility-compliance/Directors Report - FY25.pdf") },
-  //             { label: "AGM Notice FY 25", href: complianceFile("corporate-social-responsibility-compliance/AGM Notice - FY25.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "FY 2023-24",
-  //           files: [
-  //             { label: "Annual Return FY 24", href: complianceFile("corporate-social-responsibility-compliance/Annual Return-2024.pdf") },
-  //             { label: "Directors Report FY 24", href: complianceFile("corporate-social-responsibility-compliance/DTSS - Directors Report -  FY24.pdf") },
-  //             { label: "AGM Notice FY 24", href: complianceFile("corporate-social-responsibility-compliance/DTSS - AGM Notice - FY24.pdf") },
-  //           ],
-  //         },
-  //         {
-  //           title: "FY 2022-23",
-  //           files: [{ label: "Annual Return FY 23", href: complianceFile("csr/Annual Return FY 23.pdf") }],
-  //         },
-  //         {
-  //           title: "FY 2021-22",
-  //           files: [{ label: "Annual Return FY 22", href: complianceFile("csr/Annual Return FY 22.pdf") }],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       type: "documents",
-  //       eyebrow: "Whistle blower policy",
-  //       title: "Upholding integrity and ethical conduct.",
-  //       description:
-  //         "DTSS encourages a culture of transparency, accountability and responsible communication. Our Whistle Blower Policy provides an established mechanism for raising concerns regarding suspected unethical practices, irregularities or violations of organisational policies.",
-  //       groups: [
-  //         {
-  //           title: "Governance",
-  //           files: [
-  //             { label: "Whistle Blower Policy", href: complianceFile("csr/Whistle Blower Policy - DTSS.pdf") },
-  //             { label: "POSH Policy", href: dtssImage("Posh-Policy.pdf") },
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       type: "care",
-  //       eyebrow: "DTSS CARE",
-  //       title: "Compliance through DTSS CARE.",
-  //       items: [
-  //         {
-  //           letter: "C",
-  //           title: "Compliance",
-  //           description:
-  //             "Supporting applicable statutory requirements, ethical practices and responsible governance.",
-  //         },
-  //         {
-  //           letter: "A",
-  //           title: "Assurance",
-  //           description:
-  //             "Strengthening stakeholder confidence through documentation, transparency and structured reviews.",
-  //         },
-  //         {
-  //           letter: "R",
-  //           title: "Reliability",
-  //           description: "Promoting consistency in governance practices and operational accountability.",
-  //         },
-  //         {
-  //           letter: "E",
-  //           title: "Efficiency",
-  //           description:
-  //             "Streamlining compliance-related processes through organised documentation and technology-enabled administration.",
-  //         },
-  //       ],
-  //     },
-  //   ],
-  //   closing: {
-  //     eyebrow: "Compliance",
-  //     title: "Responsible practices. Transparent processes. Lasting trust.",
-  //     description:
-  //       "At DTSS, compliance is not simply an obligation. It is an integral part of our commitment to CARE.",
-  //     primaryCta: contactCta("Connect with DTSS"),
-  //   },
-  // },
+  {
+    slug: "compliance",
+    name: "Compliance",
+    eyebrow: "IFM 2.0",
+    description:
+      "Strengthening trust through transparent governance, statutory adherence and responsible business practices.",
+    title: "Compliance at the core. Trust in every operation.",
+    subcopy:
+      "Our commitment to ethical governance, regulatory accountability and responsible facility management.",
+    banner: siteImage("ifm-2-0/compliance.jpg"),
+    blocks: [
+      {
+        type: "overview",
+        eyebrow: "Overview",
+        title: "Responsible business begins with compliance.",
+        paragraphs: [
+          "At DTSS, compliance is fundamental to the way we conduct our business and deliver our services. We recognise the importance of maintaining ethical standards, adhering to applicable statutory requirements and promoting transparency across our operations.",
+          "As the first pillar of our CARE framework, Compliance reflects our commitment to responsible service delivery, employee welfare and organisational accountability.",
+          "Through structured procedures, documentation and governance practices, we strive to protect the interests of our customers, employees, stakeholders and communities.",
+        ],
+      },
+      {
+        type: "documents",
+        eyebrow: "Corporate social responsibility",
+        title: "Creating meaningful value beyond business.",
+        description:
+          "Our Corporate Social Responsibility initiatives reflect our commitment to contributing towards community development, social well-being and environmental responsibility. Through structured CSR programmes and responsible partnerships, we aim to create a meaningful and lasting impact. CSR committee: Mr. Shamsher Puri, Whole-time Director · Mr. Uday Singh, Director.",
+        groups: [
+          {
+            title: "CSR policy",
+            files: [
+              {
+                label: "Policy on Corporate Social Responsibility",
+                href: complianceFile(
+                  "csr/Policy on Corporate Social Responsibility.pdf",
+                ),
+              },
+            ],
+          },
+          {
+            title: "FY 2025-26",
+            files: [
+              {
+                label: "Approved CSR Projects FY 26",
+                href: complianceFile("csr/Approved CSR Projects-FY 26.pdf"),
+              },
+              {
+                label: "CSR Expenses FY 26",
+                href: complianceFile("csr/CSR Expesnes FY 26.pdf"),
+              },
+            ],
+          },
+          {
+            title: "FY 2024-25",
+            files: [
+              {
+                label: "Details of CSR expenses FY 25",
+                href: complianceFile("csr/Details of CSR expenses FY25.pdf"),
+              },
+              {
+                label: "CSR Projects approved by the Board FY 25",
+                href: complianceFile(
+                  "csr/CSR Projects approved by the Board FY25.pdf",
+                ),
+              },
+              {
+                label: "Approved CSR Projects FY 25",
+                href: complianceFile("csr/Approved CSR Projects-FY 25.pdf"),
+              },
+              {
+                label: "CSR Expenses FY 25",
+                href: complianceFile("csr/CSR Expesnes FY 25.pdf"),
+              },
+            ],
+          },
+          {
+            title: "FY 2023-24",
+            files: [
+              {
+                label: "Approved CSR Projects FY 24",
+                href: complianceFile("csr/Approved CSR Projects-FY 24.pdf"),
+              },
+              {
+                label: "CSR Expenses FY 24",
+                href: complianceFile("csr/CSR Expesnes FY 24.pdf"),
+              },
+            ],
+          },
+          {
+            title: "FY 2022-23",
+            files: [
+              {
+                label: "Approved CSR Projects FY 23",
+                href: complianceFile("csr/Approved CSR Projects-FY 23.pdf"),
+              },
+              {
+                label: "CSR Expenses FY 23",
+                href: complianceFile("csr/CSR Expesnes FY 23.pdf"),
+              },
+            ],
+          },
+          {
+            title: "FY 2021-22",
+            files: [
+              {
+                label: "Approved CSR Projects FY 22",
+                href: complianceFile("csr/Approved CSR Projects-FY 22.pdf"),
+              },
+              {
+                label: "CSR Expenses FY 22",
+                href: complianceFile("csr/CSR Expesnes FY 22.pdf"),
+              },
+            ],
+          },
+          {
+            title: "FY 2020-21",
+            files: [
+              {
+                label: "Approved CSR Projects FY 21",
+                href: complianceFile("csr/Approved CSR Projects-FY 21.pdf"),
+              },
+              {
+                label: "CSR Expenses FY 21",
+                href: complianceFile("csr/CSR Expesnes FY 21.pdf"),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "documents",
+        eyebrow: "Indraprastha Medical Corporation, Delhi",
+        title: "Transparency in statutory compliance.",
+        description:
+          "Relevant statutory documents and workforce-related compliance records are maintained to support transparency and accountability in service delivery.",
+        groups: [
+          {
+            title: "February 2024",
+            files: [
+              {
+                label: "ESIC Challan",
+                href: complianceFile("Indraprastha/feb/ESIC Challan.pdf"),
+              },
+              {
+                label: "PF TRRN",
+                href: complianceFile("Indraprastha/feb/PF TRRN.pdf"),
+              },
+              {
+                label: "ESIC ECR",
+                href: complianceFile("Indraprastha/feb/ESIC ECR.pdf"),
+              },
+              {
+                label: "PF ECR",
+                href: complianceFile("Indraprastha/feb/PF ECR.pdf"),
+              },
+            ],
+          },
+          {
+            title: "January 2024",
+            files: [
+              {
+                label: "ESIC Challan",
+                href: complianceFile("Indraprastha/jan/ESIC Challan.pdf"),
+              },
+              {
+                label: "PF TRRN Challan",
+                href: complianceFile("Indraprastha/jan/PF TRRN Challan.pdf"),
+              },
+              {
+                label: "PF Combined Challan",
+                href: complianceFile(
+                  "Indraprastha/jan/PF Combined challan.pdf.pdf",
+                ),
+              },
+              {
+                label: "Wages Sheet Jan 2024",
+                href: complianceFile(
+                  "Indraprastha/jan/Wages sheet Jan 2024.pdf",
+                ),
+              },
+            ],
+          },
+          {
+            title: "December 2023",
+            files: [
+              {
+                label: "ESIC Challan",
+                href: complianceFile("Indraprastha/dec/ESIC Challan.pdf"),
+              },
+              {
+                label: "PF TRRN",
+                href: complianceFile("Indraprastha/dec/PF TRRN.pdf"),
+              },
+              {
+                label: "PF Combined Challan",
+                href: complianceFile(
+                  "Indraprastha/dec/PF Combined challan.pdf",
+                ),
+              },
+              {
+                label: "PF ECR",
+                href: complianceFile("Indraprastha/dec/PF ECR.pdf"),
+              },
+            ],
+          },
+          {
+            title: "November 2023",
+            files: [
+              {
+                label: "ESIC Challan",
+                href: complianceFile("Indraprastha/nov/ESIC Challan.pdf"),
+              },
+              {
+                label: "PF Challan",
+                href: complianceFile("Indraprastha/nov/PF Challan.pdf"),
+              },
+              {
+                label: "PF Combined Challan",
+                href: complianceFile(
+                  "Indraprastha/nov/PF Combined challan.pdf",
+                ),
+              },
+              {
+                label: "PF ECR",
+                href: complianceFile("Indraprastha/nov/PF ECR.pdf"),
+              },
+            ],
+          },
+          {
+            title: "October 2023",
+            files: [
+              {
+                label: "ESIC Challan",
+                href: complianceFile("Indraprastha/oct/ESIC Challan.pdf"),
+              },
+              {
+                label: "ESIC ECR",
+                href: complianceFile("Indraprastha/oct/ESIC ECR.pdf"),
+              },
+              {
+                label: "PF Combined Challan",
+                href: complianceFile(
+                  "Indraprastha/oct/PF Combined challan.pdf",
+                ),
+              },
+              {
+                label: "PF ECR",
+                href: complianceFile("Indraprastha/oct/PF ECR.pdf"),
+              },
+              {
+                label: "PF TRRN",
+                href: complianceFile("Indraprastha/oct/PF TRRN.pdf"),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "documents",
+        eyebrow: "Annual reports",
+        title: "Transparent reporting. Responsible governance.",
+        description:
+          "Our annual reports and statutory disclosures provide stakeholders with relevant information about organisational performance, corporate governance and business operations.",
+        groups: [
+          {
+            title: "FY 2024-25",
+            files: [
+              {
+                label: "Annual Return FY 25",
+                href: complianceFile(
+                  "corporate-social-responsibility-compliance/Annual Return FY 25.pdf",
+                ),
+              },
+              {
+                label: "Directors Report FY 25",
+                href: complianceFile(
+                  "corporate-social-responsibility-compliance/Directors Report - FY25.pdf",
+                ),
+              },
+              {
+                label: "AGM Notice FY 25",
+                href: complianceFile(
+                  "corporate-social-responsibility-compliance/AGM Notice - FY25.pdf",
+                ),
+              },
+            ],
+          },
+          {
+            title: "FY 2023-24",
+            files: [
+              {
+                label: "Annual Return FY 24",
+                href: complianceFile(
+                  "corporate-social-responsibility-compliance/Annual Return-2024.pdf",
+                ),
+              },
+              {
+                label: "Directors Report FY 24",
+                href: complianceFile(
+                  "corporate-social-responsibility-compliance/DTSS - Directors Report -  FY24.pdf",
+                ),
+              },
+              {
+                label: "AGM Notice FY 24",
+                href: complianceFile(
+                  "corporate-social-responsibility-compliance/DTSS - AGM Notice - FY24.pdf",
+                ),
+              },
+            ],
+          },
+          {
+            title: "FY 2022-23",
+            files: [
+              {
+                label: "Annual Return FY 23",
+                href: complianceFile("csr/Annual Return FY 23.pdf"),
+              },
+            ],
+          },
+          {
+            title: "FY 2021-22",
+            files: [
+              {
+                label: "Annual Return FY 22",
+                href: complianceFile("csr/Annual Return FY 22.pdf"),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: "documents",
+        eyebrow: "Whistle blower policy",
+        title: "Upholding integrity and ethical conduct.",
+        description:
+          "DTSS encourages a culture of transparency, accountability and responsible communication. Our Whistle Blower Policy provides an established mechanism for raising concerns regarding suspected unethical practices, irregularities or violations of organisational policies.",
+        groups: [
+          {
+            title: "Governance",
+            files: [
+              {
+                label: "Whistle Blower Policy",
+                href: complianceFile("csr/Whistle Blower Policy - DTSS.pdf"),
+              },
+              { label: "POSH Policy", href: dtssImage("Posh-Policy.pdf") },
+            ],
+          },
+        ],
+      },
+      {
+        type: "care",
+        eyebrow: "DTSS CARE",
+        title: "Compliance through DTSS CARE.",
+        items: [
+          {
+            letter: "C",
+            title: "Compliance",
+            description:
+              "Supporting applicable statutory requirements, ethical practices and responsible governance.",
+          },
+          {
+            letter: "A",
+            title: "Assurance",
+            description:
+              "Strengthening stakeholder confidence through documentation, transparency and structured reviews.",
+          },
+          {
+            letter: "R",
+            title: "Reliability",
+            description:
+              "Promoting consistency in governance practices and operational accountability.",
+          },
+          {
+            letter: "E",
+            title: "Efficiency",
+            description:
+              "Streamlining compliance-related processes through organised documentation and technology-enabled administration.",
+          },
+        ],
+      },
+    ],
+    closing: {
+      eyebrow: "Compliance",
+      title: "Responsible practices. Transparent processes. Lasting trust.",
+      description:
+        "At DTSS, compliance is not simply an obligation. It is an integral part of our commitment to CARE.",
+      primaryCta: contactCta("Connect with DTSS"),
+    },
+  },
 ];
 
 export const getIfmPage = (slug) => ifmPages.find((page) => page.slug === slug);

@@ -33,7 +33,7 @@ const defaultCaseStudy = {
 //   closing — the closing cta band
 export const industries = [
   {
-    slug: "manufacturing",
+    slug: "manufacturing-facility-management",
     name: "Manufacturing",
     description: "Creating safer, smarter and more productive manufacturing environments.",
     cardTitle: "Housekeeping that keeps the production floor running.",
@@ -180,7 +180,7 @@ export const industries = [
     },
   },
   {
-    slug: "pharmaceutical",
+    slug: "pharmaceutical-facility-management",
     name: "Pharmaceutical",
     description: "Creating safe, hygienic, compliant and audit-ready pharmaceutical environments.",
     cardTitle: "Safe, hygienic, GMP-compliant and audit-ready.",
@@ -382,7 +382,7 @@ export const industries = [
     },
   },
   {
-    slug: "healthcare",
+    slug: "healthcare-facility-management",
     name: "Healthcare",
     description:
       "Creating safer, hygienic and patient-centric healthcare environments through technology-enabled facility management.",
@@ -571,7 +571,7 @@ export const industries = [
     },
   },
   {
-    slug: "commercial-spaces",
+    slug: "commercial-facility-management",
     name: "Commercial Spaces",
     description:
       "Creating smarter, safer and high-performing workplaces through technology-enabled Integrated Facility Management solutions.",
@@ -769,7 +769,7 @@ export const industries = [
     },
   },
   {
-    slug: "data-centres",
+    slug: "data-centre-facility-management",
     name: "Data Centres",
     description:
       "Protecting critical infrastructure and supporting uninterrupted operations through reliable, technology-enabled facility management solutions.",
@@ -954,7 +954,7 @@ export const industries = [
     },
   },
   {
-    slug: "residential",
+    slug: "residential-facility-management",
     name: "Residential Spaces",
     description:
       "Creating safer, cleaner and smarter living spaces through customised Integrated Facility Management solutions.",
@@ -1137,7 +1137,7 @@ export const industries = [
     },
   },
   {
-    slug: "education",
+    slug: "education-facility-management",
     name: "Education",
     description:
       "Creating safer, healthier and well-managed learning environments through customised Integrated Facility Management solutions.",

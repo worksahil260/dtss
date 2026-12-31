@@ -11,8 +11,11 @@ import Reveal from "@/components/common/reveal";
 import Section from "@/components/common/section";
 import SectionHeader from "@/components/common/section-header";
 import SmartLink from "@/components/common/smart-link";
-import frontend_paths, { industryPath } from "@/config/frontend-route-paths";
+import frontend_paths, { industryPath, servicePath } from "@/config/frontend-route-paths";
 import { getIndustry, industries } from "@/config/industries-data";
+import { servicesForIndustry } from "@/config/industry-services";
+import { getService } from "@/config/services-data";
+import IconBadge from "@/components/common/icon-badge";
 
 const IndustryPage = () => {
   const { slug } = useParams();
@@ -38,6 +41,11 @@ const IndustryPage = () => {
     closing,
     video,
   } = industry;
+
+  // The service lines that deliver this sector's solutions. Derived from the
+  // page's own solution cards — see config/industry-services.js for the
+  // mapping and the three judgement calls flagged there.
+  const linkedServices = servicesForIndustry(slug).map(getService).filter(Boolean);
   const otherIndustries = industries.filter((item) => item.slug !== slug).slice(0, 3);
 
   return (
@@ -161,6 +169,34 @@ const IndustryPage = () => {
           <Reveal className="overflow-hidden rounded-xl border border-ink/10 bg-white p-6">
             <img src={clientsLogo} alt={`${name} clients of DTSS`} loading="lazy" className="mx-auto w-full max-w-5xl object-contain" />
           </Reveal>
+        </Section>
+      )}
+
+      {linkedServices.length > 0 && (
+        <Section className="border-t border-ink/10">
+          <SectionHeader
+            eyebrow="Service lines"
+            title={`The services we run on ${name.toLowerCase()} sites.`}
+            description="Each delivered by its own trained team, under one contract and one point of contact."
+          />
+          <div className="grid gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+            {linkedServices.map((item, index) => (
+              <Reveal key={item.slug} delay={index * 40}>
+                <SmartLink
+                  href={servicePath(item.slug)}
+                  className="group flex h-full flex-col items-start gap-3 bg-white p-6 transition-colors hover:bg-brand/10"
+                >
+                  <IconBadge src={item.icon} size="sm" />
+                  <span className="text-sm font-semibold leading-snug">{item.name}</span>
+                  <span className="text-sm leading-relaxed text-ink/65">{item.short}</span>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-brand-dark">
+                    Read more
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </SmartLink>
+              </Reveal>
+            ))}
+          </div>
         </Section>
       )}
 

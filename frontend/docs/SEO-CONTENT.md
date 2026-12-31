@@ -527,7 +527,7 @@ every canonical absolute and on the production domain.
 | **Share image** | https://www.dtss.in/img/BLOGSSS.jpg |
 | **Structured data** | Article + BreadcrumbList |
 
-### `/blogs/revolutionizing-facility-management`
+### `/blogs/revolutionising-facility-management`
 
 | Field | Value |
 |---|---|
@@ -535,7 +535,7 @@ every canonical absolute and on the production domain.
 | **Description** (131) | From robotic floor cleaners to AI-enabled concierge bots, the future of facility management is not just coming — it's already here. |
 | **Keywords** | Automation, facility management, DTSS blog |
 | **Robots** | `index, follow` |
-| **Canonical** | https://www.dtss.in/blogs/revolutionizing-facility-management/ |
+| **Canonical** | https://www.dtss.in/blogs/revolutionising-facility-management/ |
 | **Share image** | https://www.dtss.in/img/blog/Conference%20Wall%20Small%20size.jpg |
 | **Structured data** | Article + BreadcrumbList |
 

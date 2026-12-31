@@ -53,7 +53,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "office-support-staffing-services": [
+  "office-support-staffing": [
     {
       question: "Which roles do your business support services cover?",
       answer:
@@ -89,7 +89,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "horticulture-services": [
+  "horticulture": [
     {
       question: "What horticulture work does DTSS carry out?",
       answer:
@@ -107,7 +107,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "pest-control-services": [
+  "pest-control": [
     {
       question: "What pest control treatments does DTSS provide?",
       answer:
@@ -125,7 +125,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "hospitality-services": [
+  "hospitality": [
     {
       question: "What hospitality support does DTSS provide?",
       answer:
@@ -143,7 +143,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "pharmaceutical-facility-services": [
+  "pharmaceutical-facility": [
     {
       question: "How do pharma solutions support regulatory preparedness?",
       answer:
@@ -161,7 +161,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "floor-care-services": [
+  "floor-care": [
     {
       question: "What floor and surface treatments does DTSS offer?",
       answer:
@@ -197,7 +197,7 @@ export const serviceFaqs = {
     },
   ],
 
-  "payroll-services": [
+  "payroll": [
     {
       question: "What does DTSS payroll management cover?",
       answer:

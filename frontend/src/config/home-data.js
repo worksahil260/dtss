@@ -111,9 +111,9 @@ const industryBlurbs = {
     "Maintaining hygienic, controlled and audit-ready facilities through specialised services and compliance-focused processes.",
   healthcare:
     "Supporting patient safety, infection prevention and dependable healthcare operations through specialised facility management solutions.",
-  "commercial-spaces":
+  "commercial-facility-management":
     "Creating efficient, comfortable and professionally managed workplaces that support business productivity.",
-  "data-centres":
+  "data-centre-facility-management":
     "Supporting critical infrastructure, operational reliability and business continuity through proactive facility management.",
   residential: "Creating cleaner, safer and efficiently managed residential communities through integrated services.",
   education: "Enabling safe, hygienic and well-maintained learning environments that support academic excellence.",
@@ -137,18 +137,18 @@ export const industriesSection = {
 const serviceBlurbs = {
   "engineering-services":
     "Enhancing asset performance and operational reliability through proactive maintenance and technical expertise.",
-  "soft-services":
+  "housekeeping-soft-services":
     "Maintaining hygienic and well-managed environments through structured cleaning practices and mechanisation.",
-  "business-support-services": "Streamlining everyday business activities through dependable professional support.",
-  "production-support-services":
+  "office-support-staffing": "Streamlining everyday business activities through dependable professional support.",
+  "manufacturing-production-support":
     "Supporting manufacturing productivity through skilled manpower and process-driven solutions.",
-  "horticulture-services": "Creating and maintaining healthier green spaces through professional landscaping solutions.",
-  "pest-control-services": "Maintaining hygienic environments through systematic and preventive pest management.",
-  "hospitality-services": "Enhancing customer and occupant experiences through professional service delivery.",
-  "pharma-solutions": "Supporting controlled, hygienic and compliant pharmaceutical environments.",
-  "floor-care-services": "Preserving floor quality and longevity through specialised maintenance solutions.",
+  "horticulture": "Creating and maintaining healthier green spaces through professional landscaping solutions.",
+  "pest-control": "Maintaining hygienic environments through systematic and preventive pest management.",
+  "hospitality": "Enhancing customer and occupant experiences through professional service delivery.",
+  "pharmaceutical-facility": "Supporting controlled, hygienic and compliant pharmaceutical environments.",
+  "floor-care": "Preserving floor quality and longevity through specialised maintenance solutions.",
   "laundry-management": "Maintaining hygiene and service consistency through organised laundry operations.",
-  "payroll-services": "Supporting accurate, timely and compliant workforce administration.",
+  "payroll": "Supporting accurate, timely and compliant workforce administration.",
 };
 
 export const servicesSection = {
@@ -184,7 +184,7 @@ export const programmesSection = {
       description:
         "Dedicated equipment, trained professionals and standardised protocols that maintain cleanroom hygiene and audit readiness.",
       tag: "Pharmaceutical",
-      href: servicePath("pharma-solutions"),
+      href: servicePath("pharmaceutical-facility"),
     },
     {
       icon: Factory,
@@ -192,7 +192,7 @@ export const programmesSection = {
       description:
         "Truck-mounted road sweeping, mechanised floor cleaning and structured washroom management across plants and warehouses.",
       tag: "Manufacturing",
-      href: industryPath("manufacturing"),
+      href: industryPath("manufacturing-facility-management"),
     },
     {
       icon: Building2,
@@ -200,7 +200,7 @@ export const programmesSection = {
       description:
         "Façade and high-rise cleaning delivered with trained professionals, suitable equipment and defined safety protocols.",
       tag: "Commercial",
-      href: servicePath("soft-services"),
+      href: servicePath("housekeeping-soft-services"),
     },
     {
       icon: Sparkles,
@@ -208,7 +208,7 @@ export const programmesSection = {
       description:
         "Surface-specific treatment, stone care, crystallisation and carpet shampooing that preserve floor quality and longevity.",
       tag: "All sectors",
-      href: servicePath("floor-care-services"),
+      href: servicePath("floor-care"),
     },
     {
       icon: TrendingDown,
@@ -224,7 +224,7 @@ export const programmesSection = {
       description:
         "Front desk, concierge, guest services and hospitality-grade support for premium and high-footfall environments.",
       tag: "Hospitality · Commercial",
-      href: servicePath("hospitality-services"),
+      href: servicePath("hospitality"),
     },
   ],
 };
@@ -543,13 +543,13 @@ export const sectorsSection = {
   eyebrow: "Sectors",
   title: "Trusted across every sector we serve.",
   items: [
-    { name: "Manufacturing", icon: Factory, href: industryPath("manufacturing") },
-    { name: "Pharmaceutical", icon: FlaskConical, href: industryPath("pharmaceutical") },
-    { name: "Healthcare", icon: HeartPulse, href: industryPath("healthcare") },
-    { name: "Commercial Spaces", icon: Building2, href: industryPath("commercial-spaces") },
-    { name: "Data Centres", icon: Server, href: industryPath("data-centres") },
-    { name: "Residential", icon: BedDouble, href: industryPath("residential") },
-    { name: "Education", icon: GraduationCap, href: industryPath("education") },
-    { name: "Hospitality", icon: ShoppingBag, href: servicePath("hospitality-services") },
+    { name: "Manufacturing", icon: Factory, href: industryPath("manufacturing-facility-management") },
+    { name: "Pharmaceutical", icon: FlaskConical, href: industryPath("pharmaceutical-facility-management") },
+    { name: "Healthcare", icon: HeartPulse, href: industryPath("healthcare-facility-management") },
+    { name: "Commercial Spaces", icon: Building2, href: industryPath("commercial-facility-management") },
+    { name: "Data Centres", icon: Server, href: industryPath("data-centre-facility-management") },
+    { name: "Residential", icon: BedDouble, href: industryPath("residential-facility-management") },
+    { name: "Education", icon: GraduationCap, href: industryPath("education-facility-management") },
+    { name: "Hospitality", icon: ShoppingBag, href: servicePath("hospitality") },
   ],
 };

@@ -166,7 +166,7 @@ export const services = [
     },
   },
   {
-    slug: "soft-services",
+    slug: "housekeeping-soft-services",
     name: "Soft Services",
     short: "Creating cleaner, healthier and professionally managed environments.",
     icon: dtssImage("img/our-services/soft-services.png"),
@@ -263,7 +263,7 @@ export const services = [
     },
   },
   {
-    slug: "business-support-services",
+    slug: "office-support-staffing",
     name: "Business Support Services",
     short: "Simplifying everyday workplace operations through professional support solutions.",
     icon: dtssImage("img/our-services/business-support.png"),
@@ -380,7 +380,7 @@ export const services = [
     },
   },
   {
-    slug: "production-support-services",
+    slug: "manufacturing-production-support",
     name: "Production Support Services",
     short: "Supporting manufacturing productivity through skilled manpower and outcome-based solutions.",
     icon: dtssImage("img/our-services/production-services.png"),
@@ -469,7 +469,7 @@ export const services = [
     },
   },
   {
-    slug: "horticulture-services",
+    slug: "horticulture",
     name: "Horticulture Services",
     short: "Creating greener, healthier and aesthetically maintained environments.",
     icon: dtssImage("img/our-services/horticultre-services.png"),
@@ -551,7 +551,7 @@ export const services = [
     },
   },
   {
-    slug: "pest-control-services",
+    slug: "pest-control",
     name: "Pest Control Services",
     short: "Protecting people, products and infrastructure through responsible pest management solutions.",
     icon: dtssImage("img/our-services/pest-control.png"),
@@ -639,7 +639,7 @@ export const services = [
     },
   },
   {
-    slug: "hospitality-services",
+    slug: "hospitality",
     name: "Hospitality Services",
     short: "Enhancing guest experiences through professional hospitality and operational support.",
     icon: dtssImage("img/our-services/hospitality-service.png"),
@@ -732,7 +732,7 @@ export const services = [
     },
   },
   {
-    slug: "pharma-solutions",
+    slug: "pharmaceutical-facility",
     name: "Pharma Solutions",
     short: "Supporting controlled, hygienic and audit-ready pharmaceutical environments.",
     icon: dtssImage("img/our-services/pharmaceutical-services.png"),
@@ -836,7 +836,7 @@ export const services = [
     },
   },
   {
-    slug: "floor-care-services",
+    slug: "floor-care",
     name: "Floor Care Services",
     short: "Preserving floor quality, appearance and functionality through specialised care solutions.",
     icon: dtssImage("img/our-services/floor-care-services.png"),
@@ -1014,7 +1014,7 @@ export const services = [
     },
   },
   {
-    slug: "payroll-services",
+    slug: "payroll",
     name: "Payroll Services",
     short: "Simplifying workforce administration through structured and reliable payroll solutions.",
     icon: dtssImage("img/our-services/payroll-services.png"),

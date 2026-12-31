@@ -373,7 +373,7 @@ export const staticPages = {
 // CARE." says nothing a searcher would type.
 
 export const overrides = {
-  [servicePath("payroll-services")]: {
+  [servicePath("payroll")]: {
     title: "Payroll management services for facility workforces",
     keywords: [
       "payroll management",
@@ -386,7 +386,7 @@ export const overrides = {
   // A URL promising "staffing" on a page titled only "Business Support
   // Services" is a mismatch a searcher notices in the result — the slug, the
   // title and the H1 should all describe the same thing.
-  [servicePath("office-support-staffing-services")]: {
+  [servicePath("office-support-staffing")]: {
     title: "Office support & staffing services for workplaces",
     keywords: [
       "office support services",
@@ -405,7 +405,7 @@ export const overrides = {
       "production floor management",
     ],
   },
-  [servicePath("pharmaceutical-facility-services")]: {
+  [servicePath("pharmaceutical-facility")]: {
     title: "Pharmaceutical facility services — GMP-compliant support",
     keywords: [
       "pharmaceutical facility management",
@@ -423,7 +423,7 @@ export const overrides = {
       "cleaning services",
     ],
   },
-  [industryPath("data-centres")]: {
+  [industryPath("data-centre-facility-management")]: {
     keywords: [
       "data centre facility management",
       "data centre cleaning",
